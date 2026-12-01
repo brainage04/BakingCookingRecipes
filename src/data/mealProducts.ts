@@ -1,4 +1,4 @@
-import { kcalFromKj } from './energy';
+import { kcalFromKj, STEVIA_SWEETENER_KJ_PER_100G } from './energy';
 import type { ProductChoice, Unit } from './types';
 
 /**
@@ -73,7 +73,7 @@ export const stevia = product({
   packageUnit: 'g',
   priceAud: 10.8,
   unitPriceLabel: '$1.80 / 100g',
-  kj: 104,
+  kj: STEVIA_SWEETENER_KJ_PER_100G,
   protein: 0,
   carbohydrates: 0,
   fat: 0.2,
