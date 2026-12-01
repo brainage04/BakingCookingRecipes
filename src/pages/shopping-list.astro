@@ -5,6 +5,7 @@ import TerminalPanel from '@brainage04/astro-shell/components/TerminalPanel.astr
 import { recipes } from '../data/recipes';
 import OptionControls from '../components/OptionControls.astro';
 import PriceNote from '../components/PriceNote.astro';
+import { NO_ITEMS } from '../lib/constants';
 
 const shoppingRecipes = recipes.map((recipe) => ({
   slug: recipe.slug,
@@ -31,7 +32,10 @@ const alternativeControls = Array.from(
         <div class="shopping-batches" role="group" aria-label="Recipe batch counts">
           {
             shoppingRecipes.map((recipe) => (
-              <div class="control-card" data-recipe-options={recipe.options.length > 0 ? recipe.slug : undefined}>
+              <div
+                class="control-card"
+                data-recipe-options={recipe.options.length > NO_ITEMS ? recipe.slug : undefined}
+              >
                 <label class="field" for={`batch-${recipe.slug}`}>
                   <span>{recipe.title} batches</span>
                   <input
@@ -44,7 +48,7 @@ const alternativeControls = Array.from(
                     value="1"
                   />
                 </label>
-                {recipe.options.length > 0 && (
+                {recipe.options.length > NO_ITEMS && (
                   <details class="recipe-options">
                     <summary>{recipe.title} options</summary>
                     <div class="option-list">

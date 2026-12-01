@@ -8,6 +8,7 @@ import {
   type ShoppingCalculation,
   type ShoppingRecipe,
 } from '../lib/calculations';
+import { NO_ITEMS, SINGULAR_COUNT } from '../lib/constants';
 import { bindOptionControls } from './optionControls';
 import { appendCell, productSummary } from './tableCells';
 
@@ -56,7 +57,7 @@ function renderBreakdownCell(row: HTMLTableRowElement, breakdown: readonly Shopp
 }
 
 function announce(calculation: ShoppingCalculation): void {
-  const items = `${calculation.rows.length} ${calculation.rows.length === 1 ? 'item' : 'items'}`;
+  const items = `${calculation.rows.length} ${calculation.rows.length === SINGULAR_COUNT ? 'item' : 'items'}`;
   elements.summary.textContent = `${items}, basket estimate ${currency.format(calculation.basketTotal)}.`;
 }
 
@@ -74,7 +75,7 @@ function render(): ShoppingCalculation {
     elements.shoppingRows.append(row);
   }
 
-  if (calculation.rows.length === 0) {
+  if (calculation.rows.length === NO_ITEMS) {
     const row = document.createElement('tr');
     const cell = document.createElement('td');
     cell.colSpan = tableLabels.length;
@@ -106,7 +107,7 @@ for (const toggle of elements.alternativeToggles) {
 
 for (const recipe of data.recipes) {
   const options = recipe.options ?? [];
-  if (options.length === 0) continue;
+  if (options.length === NO_ITEMS) continue;
   const root = document.querySelector(`[data-recipe-options="${recipe.slug}"]`);
   if (root) optionStates[recipe.slug] = bindOptionControls(root, options, () => announce(render()));
 }

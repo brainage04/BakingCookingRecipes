@@ -8,6 +8,7 @@ import {
   type IngredientCalculation,
   type RecipeCalculation,
 } from '../lib/calculations';
+import { SINGULAR_COUNT } from '../lib/constants';
 import { bindOptionControls } from './optionControls';
 import { appendCell, productSummary } from './tableCells';
 
@@ -83,8 +84,8 @@ function basketText({ basket, product }: IngredientCalculation): string {
 }
 
 function announce(calculation: RecipeCalculation): void {
-  const servings = `${number.format(calculation.servings)} ${calculation.servings === 1 ? data.servingSingular : data.servingPlural}`;
-  elements.summary.textContent = `${number.format(batches)} ${batches === 1 ? 'batch' : 'batches'}: ${servings}, ${number.format(calculation.caloriesPerServing)} kcal per ${data.servingSingular}, basket estimate ${currency.format(calculation.basketTotal)}.`;
+  const servings = `${number.format(calculation.servings)} ${calculation.servings === SINGULAR_COUNT ? data.servingSingular : data.servingPlural}`;
+  elements.summary.textContent = `${number.format(batches)} ${batches === SINGULAR_COUNT ? 'batch' : 'batches'}: ${servings}, ${number.format(calculation.caloriesPerServing)} kcal per ${data.servingSingular}, basket estimate ${currency.format(calculation.basketTotal)}.`;
 }
 
 function render(): RecipeCalculation {

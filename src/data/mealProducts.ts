@@ -1,3 +1,4 @@
+import { kcalFromKj } from './energy';
 import type { ProductChoice, Unit } from './types';
 
 /**
@@ -40,7 +41,7 @@ function product(item: PanelProduct): ProductChoice {
     unitPriceLabel: item.unitPriceLabel,
     url: item.url ?? `${woolworths}/${item.id}${item.slug ? `/${item.slug}` : ''}`,
     source: item.source ?? woolworthsSource,
-    kcalPer100g: item.kj / 4.184,
+    kcalPer100g: kcalFromKj(item.kj),
     macrosPer100g: { protein: item.protein, carbohydrates: item.carbohydrates, fat: item.fat },
     nutritionNote: item.note ? `${panel} ${item.note}` : panel,
   };

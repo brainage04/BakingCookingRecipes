@@ -1,3 +1,15 @@
+import {
+  kcalFromKj,
+  BROWN_SUGAR_KJ_PER_100G,
+  BUTTER_KJ_PER_100G,
+  DARK_CHOCOLATE_CHIPS_KJ_PER_100G,
+  EGGS_KJ_PER_100G,
+  MONKFRUIT_SWEETENER_KJ_PER_100G,
+  PLAIN_FLOUR_KJ_PER_100G,
+  PROTEIN_FLOUR_KJ_PER_100G,
+  STEVIA_SWEETENER_KJ_PER_100G,
+  WHITE_SUGAR_KJ_PER_100G,
+} from './energy';
 import type { IngredientChoice } from './types';
 
 export const recipeMeta = {
@@ -41,6 +53,8 @@ export const sourceInstructions = [
   'Store tightly covered at room temperature for up to 1 week. Fridge storage is also fine.',
 ] as const;
 
+const CORNFLOUR_KJ_PER_100G = 1550;
+
 const woolworthsSearchSource =
   'Woolworths online search result observed for the selected shopping target. Final in-store pricing can differ until the store is selected in Woolworths.';
 const woolworthsProductSource =
@@ -78,7 +92,7 @@ export const ingredients: IngredientChoice[] = [
         unitPriceLabel: '$1.30 / 1kg',
         url: 'https://www.woolworths.com.au/shop/productdetails/33282/essentials-plain-flour',
         source: woolworthsProductSource,
-        kcalPer100g: 1480 / 4.184,
+        kcalPer100g: kcalFromKj(PLAIN_FLOUR_KJ_PER_100G),
         macrosPer100g: { protein: 10.9, carbohydrates: 73.6, fat: 1.4 },
       },
       proteinFlour: {
@@ -90,7 +104,7 @@ export const ingredients: IngredientChoice[] = [
         unitPriceLabel: '$4.50 / 1kg',
         url: 'https://www.woolworths.com.au/shop/productdetails/142314/vetta-smart-protein-plain-flour',
         source: woolworthsProductSource,
-        kcalPer100g: 1420 / 4.184,
+        kcalPer100g: kcalFromKj(PROTEIN_FLOUR_KJ_PER_100G),
         macrosPer100g: { protein: 22.4, carbohydrates: 55.8, fat: 1.8 },
       },
     },
@@ -139,7 +153,7 @@ export const ingredients: IngredientChoice[] = [
         unitPriceLabel: '$4.50 / 1kg',
         url: 'https://www.woolworths.com.au/shop/productdetails/39128/essentials-cornflour',
         source: woolworthsProductSource,
-        kcalPer100g: 1550 / 4.184,
+        kcalPer100g: kcalFromKj(CORNFLOUR_KJ_PER_100G),
         macrosPer100g: { protein: 0.3, carbohydrates: 91.3, fat: 0.1 },
       },
     },
@@ -188,7 +202,7 @@ export const ingredients: IngredientChoice[] = [
         unitPriceLabel: '$1.40 / 100g',
         url: 'https://www.woolworths.com.au/shop/search/products?searchTerm=unsalted%20butter',
         source: woolworthsSearchSource,
-        kcalPer100g: 3110 / 4.184,
+        kcalPer100g: kcalFromKj(BUTTER_KJ_PER_100G),
         macrosPer100g: { protein: 0.6, carbohydrates: 0.6, fat: 82.9 },
         nutritionNote:
           'Nutrition uses Essentials Unsalted Butter 250g label because the 500g search result page did not expose nutrition.',
@@ -214,7 +228,7 @@ export const ingredients: IngredientChoice[] = [
         unitPriceLabel: '$0.33 / 100g',
         url: 'https://www.woolworths.com.au/shop/productdetails/720342/essentials-brown-sugar',
         source: woolworthsProductSource,
-        kcalPer100g: 1650 / 4.184,
+        kcalPer100g: kcalFromKj(BROWN_SUGAR_KJ_PER_100G),
         macrosPer100g: { protein: 0, carbohydrates: 97.4, fat: 0 },
       },
       brownMonkfruit: {
@@ -226,7 +240,7 @@ export const ingredients: IngredientChoice[] = [
         unitPriceLabel: '$2.67 / 100g',
         url: 'https://www.woolworths.com.au/shop/productdetails/280760/lakanto-monkfruit-sweetener-brown',
         source: woolworthsProductSource,
-        kcalPer100g: 121 / 4.184,
+        kcalPer100g: kcalFromKj(MONKFRUIT_SWEETENER_KJ_PER_100G),
         macrosPer100g: { protein: 0, carbohydrates: 8.1, fat: 0 },
       },
     },
@@ -250,7 +264,7 @@ export const ingredients: IngredientChoice[] = [
         unitPriceLabel: '$0.18 / 100g',
         url: 'https://www.woolworths.com.au/shop/productdetails/58537/essentials-white-sugar',
         source: woolworthsProductSource,
-        kcalPer100g: 1700 / 4.184,
+        kcalPer100g: kcalFromKj(WHITE_SUGAR_KJ_PER_100G),
         macrosPer100g: { protein: 0, carbohydrates: 100, fat: 0 },
       },
       stevia: {
@@ -262,7 +276,7 @@ export const ingredients: IngredientChoice[] = [
         unitPriceLabel: '$1.80 / 100g',
         url: 'https://www.woolworths.com.au/shop/productdetails/251041/whole-earth-stevia-sugar-replacement',
         source: woolworthsProductSource,
-        kcalPer100g: 104 / 4.184,
+        kcalPer100g: kcalFromKj(STEVIA_SWEETENER_KJ_PER_100G),
         macrosPer100g: { protein: 0, carbohydrates: 5.9, fat: 0 },
       },
     },
@@ -279,7 +293,7 @@ export const ingredients: IngredientChoice[] = [
     products: {
       default: {
         ...eggCarton,
-        kcalPer100g: 596 / 4.184,
+        kcalPer100g: kcalFromKj(EGGS_KJ_PER_100G),
         macrosPer100g: { protein: 12.7, carbohydrates: 0.7, fat: 9.9 },
         nutritionNote: 'Nutrition uses about 50g edible egg per large egg.',
       },
@@ -349,7 +363,7 @@ export const ingredients: IngredientChoice[] = [
         unitPriceLabel: '$2.25 / 100g',
         url: 'https://www.woolworths.com.au/shop/productdetails/6036943/woolworths-dark-chocolate-chips',
         source: woolworthsProductSource,
-        kcalPer100g: 2110 / 4.184,
+        kcalPer100g: kcalFromKj(DARK_CHOCOLATE_CHIPS_KJ_PER_100G),
         macrosPer100g: { protein: 5.3, carbohydrates: 56.4, fat: 28.4 },
       },
     },

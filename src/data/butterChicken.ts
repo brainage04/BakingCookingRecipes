@@ -30,6 +30,7 @@ export const exampleBatch = { kits: 2, riceMillilitres: 550, chickenGrams: 1576,
 export const riceGramsPerMillilitre = 0.78;
 export const riceGrams = Math.round(exampleBatch.riceMillilitres * riceGramsPerMillilitre);
 
+const ML_PER_TABLESPOON = 15;
 const kitGrams = 300;
 const kitsGrams = exampleBatch.kits * kitGrams;
 
@@ -148,8 +149,8 @@ export const ingredients: IngredientChoice[] = [
   mealIngredient({
     key: 'oil',
     label: 'Sunflower oil',
-    sourceAmount: `${exampleBatch.oilTablespoons} tbsp (${exampleBatch.oilTablespoons * 15}mL)`,
-    quantity: exampleBatch.oilTablespoons * 15,
+    sourceAmount: `${exampleBatch.oilTablespoons} tbsp (${exampleBatch.oilTablespoons * ML_PER_TABLESPOON}mL)`,
+    quantity: exampleBatch.oilTablespoons * ML_PER_TABLESPOON,
     product: sunflowerOil,
     when: { option: 'oil', equals: true },
   }),

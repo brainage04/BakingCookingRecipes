@@ -1,5 +1,6 @@
 import type { OptionState, OptionValue, RecipeOption } from '../data/types';
 import { optionDefaults } from '../lib/calculations';
+import { NO_AMOUNT } from '../lib/constants';
 
 function readValue(input: HTMLInputElement | HTMLSelectElement): OptionValue | undefined {
   const kind = input.dataset.optionKind;
@@ -10,7 +11,7 @@ function readValue(input: HTMLInputElement | HTMLSelectElement): OptionValue | u
   }
   if (kind === 'amount') {
     const amount = Number.parseFloat(input.value);
-    return Number.isFinite(amount) && amount > 0 ? amount : 0;
+    return Number.isFinite(amount) && amount > NO_AMOUNT ? amount : NO_AMOUNT;
   }
   return undefined;
 }

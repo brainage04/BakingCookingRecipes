@@ -1,4 +1,6 @@
 ---
+import { FIRST_INDEX } from '../lib/constants';
+
 export interface Props {
   /** ISO dates (YYYY-MM-DD) the prices were observed. */
   priceDates: readonly string[];
@@ -12,7 +14,7 @@ const dates = Array.from(new Set(Astro.props.priceDates)).sort();
   Woolworths online prices observed {
     dates.map((date, index) => (
       <>
-        {index > 0 && ', '}
+        {index > FIRST_INDEX && ', '}
         <time datetime={date}>{dateFormat.format(new Date(`${date}T00:00:00Z`))}</time>
       </>
     ))

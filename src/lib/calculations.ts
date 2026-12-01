@@ -8,6 +8,7 @@ import type {
   RecipeOption,
   Unit,
 } from '../data/types';
+import { NO_AMOUNT, NUTRITION_BASIS_GRAMS, SINGULAR_COUNT, WHOLE_BATCH } from './constants';
 
 export type AlternativeState = Readonly<Record<string, boolean>>;
 
@@ -79,13 +80,13 @@ const quantityNumber = new Intl.NumberFormat('en-AU', { maximumFractionDigits: 1
 
 export function normalizeBatchInput(value: string): number {
   const batches = Number.parseFloat(value);
-  return Number.isFinite(batches) && batches >= 0 ? batches : 0;
+  return Number.isFinite(batches) && batches >= NO_AMOUNT ? batches : NO_AMOUNT;
 }
 
 export function formatQuantity(value: number, unit: MetricUnit): string {
   const formatted = Number.isInteger(value) ? String(value) : quantityNumber.format(value);
   if (unit === 'g' || unit === 'ml') return `${formatted}${unit}`;
-  return `${formatted} ${value === 1 ? unit : `${unit}s`}`;
+  return `${formatted} ${value === SINGULAR_COUNT ? unit : `${unit}s`}`;
 }
 
 export function optionDefaults(options: readonly RecipeOption[] = []): OptionState {
@@ -109,8 +110,8 @@ export function resolveIngredients(
       continue;
     }
     const amount = Number(state[ingredient.perUnitOf]);
-    const factor = Number.isFinite(amount) && amount > 0 ? amount : 0;
-    if (factor === 0) continue;
+    const factor = Number.isFinite(amount) && amount > NO_AMOUNT ? amount : NO_AMOUNT;
+    if (factor === NO_AMOUNT) continue;
     resolved.push({
       ...ingredient,
       metricQuantity: ingredient.metricQuantity * factor,
@@ -150,17 +151,17 @@ export function basketFor(product: ProductChoice, quantity: number): BasketCalcu
 }
 
 export function caloriesForBatch(ingredient: IngredientChoice, product: ProductChoice): number {
-  if (product.kcalPer100g === null) return 0;
-  return (ingredient.batchGrams * product.kcalPer100g) / 100;
+  if (product.kcalPer100g === null) return NO_AMOUNT;
+  return (ingredient.batchGrams * product.kcalPer100g) / NUTRITION_BASIS_GRAMS;
 }
 
 export function macrosForBatch(ingredient: IngredientChoice, product: ProductChoice): MacroBreakdown {
   if (product.macrosPer100g === null) return { protein: 0, carbohydrates: 0, fat: 0 };
-  return scaleMacros(product.macrosPer100g, ingredient.batchGrams / 100);
+  return scaleMacros(product.macrosPer100g, ingredient.batchGrams / NUTRITION_BASIS_GRAMS);
 }
 
 export function batchMassGrams(ingredients: readonly IngredientChoice[]): number {
-  return ingredients.reduce((total, ingredient) => total + ingredient.batchGrams, 0);
+  return ingredients.reduce((total, ingredient) => total + ingredient.batchGrams, NO_AMOUNT);
 }
 
 export function addMacros(left: MacroBreakdown, right: MacroBreakdown): MacroBreakdown {
@@ -233,7 +234,7 @@ export function calculateRecipe(
     caloriesPerBatch,
     caloriesPerServing: caloriesPerBatch / servingsPerBatch,
     macrosPerBatch,
-    macrosPerServing: scaleMacros(macrosPerBatch, 1 / servingsPerBatch),
+    macrosPerServing: scaleMacros(macrosPerBatch, WHOLE_BATCH / servingsPerBatch),
     usedTotal,
     basketTotal,
   };
@@ -249,8 +250,8 @@ export function calculateShoppingList(
   let usedTotal = 0;
 
   for (const recipe of recipes) {
-    const batches = batchesBySlug[recipe.slug] ?? 0;
-    if (batches <= 0) continue;
+    const batches = batchesBySlug[recipe.slug] ?? NO_AMOUNT;
+    if (batches <= NO_AMOUNT) continue;
 
     const ingredients = resolveIngredients(recipe.ingredients, recipe.options, optionStatesBySlug[recipe.slug]);
     for (const ingredient of ingredients) {
