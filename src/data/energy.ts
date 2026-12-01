@@ -2,7 +2,6 @@ export const KJ_PER_KCAL = 4.184;
 
 export const kcalFromKj = (kj: number) => kj / KJ_PER_KCAL;
 
-/** Energy in kJ per 100g, from the product panels. */
 export const PLAIN_FLOUR_KJ_PER_100G = 1480;
 export const PROTEIN_FLOUR_KJ_PER_100G = 1420;
 export const BUTTER_KJ_PER_100G = 3110;
