@@ -21,7 +21,6 @@ const mealRecipes = recipes.filter((recipe) => recipe.group === 'meals');
           bakingRecipes.map((recipe) => (
             <a class="recipe-card" href={withBase(`/${recipe.slug}/`)}>
               <h3>{recipe.cardTitle}</h3>
-              <span>Open calculator</span>
             </a>
           ))
         }
@@ -35,7 +34,6 @@ const mealRecipes = recipes.filter((recipe) => recipe.group === 'meals');
           mealRecipes.map((recipe) => (
             <a class="recipe-card" href={withBase(`/${recipe.slug}/`)}>
               <h3>{recipe.cardTitle}</h3>
-              <span>Open calculator</span>
             </a>
           ))
         }
