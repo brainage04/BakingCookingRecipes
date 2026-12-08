@@ -78,12 +78,7 @@ const sources = recipe.sources ?? [{ name: recipe.meta.sourceName, url: recipe.m
             </div>
           )
         }
-        <StatCard
-          class="stat-cookies"
-          label={servingPluralTitle}
-          valueId="servings-output"
-          note={`${recipe.servingsPerBatch} ${recipe.servingPlural} per batch.`}
-        />
+        <StatCard class="stat-cookies" label={servingPluralTitle} valueId="servings-output" />
         <StatCard
           class="stat-dough"
           label={recipe.massLabel}
@@ -101,7 +96,6 @@ const sources = recipe.sources ?? [{ name: recipe.meta.sourceName, url: recipe.m
           class="stat-calories-serving"
           label={`Calories / ${recipe.servingSingular}`}
           valueId="calories-serving-output"
-          note={`Calories per batch ÷ ${recipe.servingsPerBatch} ${recipe.servingPlural}.`}
         />
         <StatCard
           class="stat-macros-batch"
@@ -113,14 +107,8 @@ const sources = recipe.sources ?? [{ name: recipe.meta.sourceName, url: recipe.m
           class="stat-macros-serving"
           label={`Macros / ${recipe.servingSingular}`}
           valueId="macros-serving-output"
-          note={`Per ${recipe.servingSingular}, using ${recipe.servingsPerBatch} ${recipe.servingPlural} per batch.`}
         />
-        <StatCard
-          class="stat-used-cost"
-          label="Used ingredient cost"
-          valueId="used-cost-output"
-          note="Proportional cost for the selected batch count."
-        />
+        <StatCard class="stat-used-cost" label="Used ingredient cost" valueId="used-cost-output" />
         <StatCard
           class="stat-basket"
           label="Basket estimate"
