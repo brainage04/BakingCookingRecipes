@@ -1,6 +1,7 @@
 import { mealIngredient } from './mealIngredient';
 import {
   babySpinach,
+  babySpinachFolateMcg,
   babySpinachGrams,
   chickenBreast,
   chickenThigh,
@@ -31,6 +32,9 @@ export const exampleBatch = { kits: 2, riceMillilitres: 550, chickenGrams: 1576,
  */
 export const riceGramsPerMillilitre = 0.78;
 export const riceGrams = Math.round(exampleBatch.riceMillilitres * riceGramsPerMillilitre);
+
+/** One plate and 4 meal-prep containers. */
+export const containersPerBatch = 5;
 
 const ML_PER_TABLESPOON = 15;
 const kitGrams = 300;
@@ -71,7 +75,7 @@ export const options: readonly RecipeOption[] = [
     key: 'spinach',
     label: `Wilt in ${babySpinachGrams}g baby spinach at the end`,
     defaultValue: false,
-    hint: 'Palak-style. About 485mcg folate per batch, or about 97mcg per container. It wilts in about 1 minute.',
+    hint: `Palak-style. About ${babySpinachFolateMcg}mcg folate per batch, or about ${Math.round(babySpinachFolateMcg / containersPerBatch)}mcg per container. It wilts in about 1 minute.`,
   },
 ];
 
@@ -100,7 +104,7 @@ export const sourceNotes = [
   'Woolworths calls the mild kit Classic Butter Chicken. The Original Butter Chicken made on 23 November is taken as that kit.',
   'Rice is taken as 0.78g per mL when uncooked (USDA FoodData Central, via https://cookingcalculator.app/ingredients/white-rice). A cup packed tighter, at 0.85g per mL, would add about 27 kcal to each container.',
   'Chicken is counted raw and rice uncooked, as the panels list them. Cooking changes only the water, so the totals stay the same.',
-  `Baby spinach is 194mcg of folate per 100g raw (USDA FoodData Central 168462), so ${babySpinachGrams}g is about 485mcg a batch. Its price is the last one pantrypartner.com.au recorded for Woolworths (2 December 2026), because the Woolworths site was offline.`,
+  `Baby spinach has 158mcg of folate per 100g raw (Australian Food Composition Database, via https://totality360.com.au/foods/spinach-baby-fresh.html), so ${babySpinachGrams}g is about ${babySpinachFolateMcg}mcg a batch. Mature raw spinach has more (194mcg per 100g, USDA FoodData Central 168462). Its price is the last one pantrypartner.com.au recorded for Woolworths (2 December 2026), because the Woolworths site was offline.`,
 ] as const;
 
 const kitIngredients = [

@@ -172,7 +172,7 @@ export const recipes: readonly RecipePageData[] = [
     sourceInstructions: butterChickenData.sourceInstructions,
     notes: butterChickenData.sourceNotes,
     ingredients: butterChickenData.ingredients,
-    servingsPerBatch: 5,
+    servingsPerBatch: butterChickenData.containersPerBatch,
     servingSingular: 'container',
     servingPlural: 'containers',
     massLabel: 'Raw weight',

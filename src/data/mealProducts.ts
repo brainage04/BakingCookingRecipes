@@ -529,6 +529,7 @@ export const sweetPotato = product({
   fat: 0.2,
   per: afcdPer100g('unpeeled raw orange-flesh sweet potato, to match the weight bought', 'sweet-potato-orange-flesh'),
   source: priceTrackerSource,
+  note: 'Sold by weight, so the pack is priced per kilogram.',
 });
 
 export const freshBroccoli = product({
@@ -549,6 +550,8 @@ export const freshBroccoli = product({
 });
 
 export const babySpinachGrams = 250;
+const babySpinachFolateMcgPer100g = 158;
+export const babySpinachFolateMcg = (babySpinachGrams * babySpinachFolateMcgPer100g) / 100;
 
 export const babySpinach = product({
   id: '524336',
@@ -564,5 +567,5 @@ export const babySpinach = product({
   fat: 0,
   per: afcdPer100g('raw baby spinach', 'spinach-baby-fresh'),
   source: priceTrackerSource,
-  note: 'Raw baby spinach has about 194mcg folate per 100g (USDA FoodData Central 168462), so 250g adds about 485mcg.',
+  note: `Raw baby spinach has ${babySpinachFolateMcgPer100g}mcg of folate per 100g on the same page, so ${babySpinachGrams}g adds about ${babySpinachFolateMcg}mcg. Mature raw spinach has more, 194mcg per 100g (USDA FoodData Central 168462).`,
 });

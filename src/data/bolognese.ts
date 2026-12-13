@@ -1,6 +1,7 @@
 import { mealIngredient } from './mealIngredient';
 import {
   babySpinach,
+  babySpinachFolateMcg,
   babySpinachGrams,
   beefMinceExtraLean,
   beefMinceLean,
@@ -56,7 +57,7 @@ export const options: readonly RecipeOption[] = [
     key: 'spinach',
     label: `Stir in ${babySpinachGrams}g baby spinach at the end`,
     defaultValue: false,
-    hint: `About 485mcg folate per batch, or about 81mcg per serve at ${servesPerBatch} serves. It wilts down with no change in taste.`,
+    hint: `About ${babySpinachFolateMcg}mcg folate per batch, or about ${Math.round(babySpinachFolateMcg / servesPerBatch)}mcg per serve at ${servesPerBatch} serves. It wilts down with no change in taste.`,
   },
   {
     kind: 'amount',
@@ -84,7 +85,7 @@ export const sourceNotes = [
   'The usual jar is Dolmio Extra Tomato, Onion and Roast Garlic. The other four 500g jars are in the sauce list.',
   'The Woolworths listings for Dolmio Traditional Recipe Classic Tomato and Extra Tomato, Onion and Garlic Salt Reduced had no price on 24 November, so they show $0.00 until Woolworths has a price.',
   'Mince and bacon are counted raw, so fat that stays in the pan is not taken off.',
-  `Baby spinach is 194mcg of folate per 100g raw (USDA FoodData Central 168462), so ${babySpinachGrams}g is about 485mcg a batch. Its price is the last one pantrypartner.com.au recorded for Woolworths (2 December 2026), because the Woolworths site was offline.`,
+  `Baby spinach has 158mcg of folate per 100g raw (Australian Food Composition Database, via https://totality360.com.au/foods/spinach-baby-fresh.html), so ${babySpinachGrams}g is about ${babySpinachFolateMcg}mcg a batch. Mature raw spinach has more (194mcg per 100g, USDA FoodData Central 168462). Its price is the last one pantrypartner.com.au recorded for Woolworths (2 December 2026), because the Woolworths site was offline.`,
   "Bacon is priced from the 200g Don Short Cut Rindless pack, which has the same panel as the 500g pack on Don's own page (https://isdonisgood.com.au/product/don-short-cut-bacon-500g/).",
 ] as const;
 

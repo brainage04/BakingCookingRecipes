@@ -86,7 +86,7 @@ export const sourceNotes = [
   'The optional spread and grated cheddar are not in the calculator because their panels were not read.',
   "The Continental panel is from Open Food Facts, a volunteer-entered copy of the pack, because Woolworths' site was offline. The vegetable panels are Australian Food Composition Database values. Mince and vegetables are counted raw, sweet potato unpeeled, and the water and the cooking water count as zero.",
   `One onion is taken as ${onionGrams}g and one carrot as ${carrotGrams}g.`,
-  'The Woolworths site was offline from 8 December, so these prices are the last ones pantrypartner.com.au recorded (2 December 2026). The Continental base is $1.80. Check the shelf price when shopping.',
+  'The Woolworths site was offline from 8 December, so the base, onion, carrot, sweet potato and broccoli prices are the last ones pantrypartner.com.au recorded (2 December 2026). The mince, oil and milk keep the prices read from Woolworths on 24 November. The Continental base is $1.80. Check the shelf price when shopping.',
 ] as const;
 
 export const ingredients: IngredientChoice[] = [

@@ -294,21 +294,16 @@ describe("shepherd's pie", () => {
 });
 
 describe('baby spinach option', () => {
-  const folatePerBatchMcg = (BABY_SPINACH_GRAMS * 194) / 100;
-
   it('is off by default in bolognese and butter chicken, so their numbers stay the same', () => {
     expect(keysFor('spaghetti-bolognese')).not.toContain('spinach');
     expect(keysFor('butter-chicken')).not.toContain('spinach');
   });
 
-  it('adds 250g of baby spinach when ticked, about 485mcg folate a batch', () => {
-    expect(folatePerBatchMcg).toBe(485);
+  it('adds 250g of baby spinach when ticked', () => {
     expect(gramsFor('spaghetti-bolognese', 'spinach', { spinach: true })).toBe(BABY_SPINACH_GRAMS);
     for (const kit of ['classic', 'spicy', 'tikka']) {
       expect(gramsFor('butter-chicken', 'spinach', { spinach: true, kit })).toBe(BABY_SPINACH_GRAMS);
     }
-    expect(folatePerBatchMcg / recipeFor('spaghetti-bolognese').servingsPerBatch).toBeCloseTo(81, 0);
-    expect(folatePerBatchMcg / recipeFor('butter-chicken').servingsPerBatch).toBeCloseTo(97, 0);
   });
 
   it('adds only the spinach panel to the totals, and a pack to the shopping list', () => {
@@ -335,12 +330,14 @@ describe('baby spinach option', () => {
     expect(list.rows.find((row) => row.product.id === '524336')?.packageCount).toBe(1);
   });
 
-  it('is offered as a checkbox in both recipes, naming the 250g', () => {
-    for (const slug of ['spaghetti-bolognese', 'butter-chicken']) {
+  it('is offered as a checkbox in both recipes, naming the 250g and the folate per batch and per serve', () => {
+    const folatePerServe = { 'spaghetti-bolognese': '66mcg per serve', 'butter-chicken': '79mcg per container' };
+    for (const [slug, perServe] of Object.entries(folatePerServe)) {
       const option = recipeFor(slug).options?.find((candidate) => candidate.key === 'spinach');
       expect(option?.kind).toBe('toggle');
       expect(option?.label).toContain('250g baby spinach');
-      expect(option?.hint).toContain('485mcg');
+      expect(option?.hint).toContain('395mcg folate per batch');
+      expect(option?.hint).toContain(perServe);
       expect(recipeFor(slug).sourceIngredients.some((line) => line.startsWith('250g baby spinach'))).toBe(true);
     }
   });
