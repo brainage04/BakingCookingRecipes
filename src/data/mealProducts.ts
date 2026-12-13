@@ -1,3 +1,4 @@
+import { NUTRITION_BASIS_GRAMS } from '../lib/constants';
 import { kcalFromKj, STEVIA_SWEETENER_KJ_PER_100G } from './energy';
 import type { ProductChoice, Unit } from './types';
 
@@ -551,7 +552,7 @@ export const freshBroccoli = product({
 
 export const babySpinachGrams = 250;
 const babySpinachFolateMcgPer100g = 158;
-export const babySpinachFolateMcg = (babySpinachGrams * babySpinachFolateMcgPer100g) / 100;
+export const babySpinachFolateMcg = (babySpinachGrams * babySpinachFolateMcgPer100g) / NUTRITION_BASIS_GRAMS;
 
 export const babySpinach = product({
   id: '524336',
