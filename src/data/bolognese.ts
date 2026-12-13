@@ -1,5 +1,7 @@
 import { mealIngredient } from './mealIngredient';
 import {
+  babySpinach,
+  babySpinachGrams,
   beefMinceExtraLean,
   beefMinceLean,
   dolmioClassicTomatoBasil,
@@ -50,6 +52,13 @@ export const options: readonly RecipeOption[] = [
     ],
   },
   {
+    kind: 'toggle',
+    key: 'spinach',
+    label: `Stir in ${babySpinachGrams}g baby spinach at the end`,
+    defaultValue: false,
+    hint: `About 485mcg folate per batch, or about 81mcg per serve at ${servesPerBatch} serves. It wilts down with no change in taste.`,
+  },
+  {
     kind: 'amount',
     key: 'pastaGrams',
     label: 'Dry spaghetti per serve',
@@ -64,6 +73,7 @@ export const sourceIngredients = [
   '1kg beef mince, extra lean (5% fat) or lean (10% fat)',
   '500g Don shortcut bacon (half a 1kg pack)',
   '1 jar (500g) Dolmio pasta sauce, usually Tomato, Onion and Roasted Garlic',
+  `${babySpinachGrams}g baby spinach, optional, stirred in at the end`,
   'Dry spaghetti, optional (amount per serve not set)',
 ] as const;
 
@@ -74,6 +84,7 @@ export const sourceNotes = [
   'The usual jar is Dolmio Extra Tomato, Onion and Roast Garlic. The other four 500g jars are in the sauce list.',
   'The Woolworths listings for Dolmio Traditional Recipe Classic Tomato and Extra Tomato, Onion and Garlic Salt Reduced had no price on 24 November, so they show $0.00 until Woolworths has a price.',
   'Mince and bacon are counted raw, so fat that stays in the pan is not taken off.',
+  `Baby spinach is 194mcg of folate per 100g raw (USDA FoodData Central 168462), so ${babySpinachGrams}g is about 485mcg a batch. Its price is the last one pantrypartner.com.au recorded for Woolworths (2 December 2026), because the Woolworths site was offline.`,
   "Bacon is priced from the 200g Don Short Cut Rindless pack, which has the same panel as the 500g pack on Don's own page (https://isdonisgood.com.au/product/don-short-cut-bacon-500g/).",
 ] as const;
 
@@ -127,6 +138,14 @@ export const ingredients: IngredientChoice[] = [
       when: { option: 'jar', equals: value },
     }),
   ),
+  mealIngredient({
+    key: 'spinach',
+    label: 'Baby spinach',
+    sourceAmount: `${babySpinachGrams}g`,
+    quantity: babySpinachGrams,
+    product: babySpinach,
+    when: { option: 'spinach', equals: true },
+  }),
   mealIngredient({
     key: 'spaghetti',
     label: 'Dry spaghetti',

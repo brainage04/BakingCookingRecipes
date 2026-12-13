@@ -451,3 +451,118 @@ export const spaghetti = product({
   fat: 2,
   per: `${per100g}, dry`,
 });
+
+/**
+ * Products added on 2026-12-14. The Woolworths site was offline (cyber security incident, from 8 December), so these
+ * prices come from pantrypartner.com.au, whose Woolworths prices were last refreshed on 2 December. Their panels come
+ * from the sources named in each `per`. Check the shelf price when shopping.
+ */
+export const shepherdsPiePriceDate = '2026-12-02';
+
+const priceTrackerSource =
+  'Woolworths link for the product. The price is from pantrypartner.com.au (Woolworths price last refreshed 2 December 2026) because the Woolworths site was offline.';
+const afcdPer100g = (food: string, page: string) =>
+  `${per100g} of ${food}, from the totality360.com.au page (https://totality360.com.au/foods/${page}.html), which lists values from the Australian Food Composition Database, because the Woolworths page was offline`;
+
+export const continentalShepherdsPieBase = product({
+  id: '257531',
+  slug: 'continental-recipe-base-shepherds-pie',
+  name: 'Continental Recipe Base Shepherds Pie 50g',
+  packageQuantity: 50,
+  packageUnit: 'g',
+  priceAud: 1.8,
+  unitPriceLabel: '$3.60 / 100g',
+  kj: 1460.7,
+  protein: 7.3,
+  carbohydrates: 73.2,
+  fat: 1.8,
+  per: `${per100g}, from the Open Food Facts entry for barcode 9300667038295 (https://world.openfoodfacts.org/product/9300667038295), a volunteer-entered copy of the pack panel, because the Woolworths page was offline`,
+  source: priceTrackerSource,
+  note: "The pack is one 50g packet. Continental's product page shows no panel, so check these figures against the pack.",
+});
+
+export const brownOnions = product({
+  id: '144336',
+  slug: 'woolworths-onion-brown-bag',
+  name: 'Woolworths Brown Onions Bag 1kg',
+  packageQuantity: 1000,
+  packageUnit: 'g',
+  priceAud: 3,
+  unitPriceLabel: '$3.00 / 1kg',
+  kj: 136,
+  protein: 1.3,
+  carbohydrates: 5.8,
+  fat: 0,
+  per: afcdPer100g('peeled raw mature brown onion', 'onion-mature-brown-skinned'),
+  source: priceTrackerSource,
+  note: 'One onion is taken as about 150g.',
+});
+
+export const carrots = product({
+  id: '135369',
+  slug: 'woolworths-australian-grown-carrots',
+  name: 'Woolworths Australian Grown Carrots 1kg',
+  packageQuantity: 1000,
+  packageUnit: 'g',
+  priceAud: 2,
+  unitPriceLabel: '$2.00 / 1kg',
+  kj: 145,
+  protein: 0.6,
+  carbohydrates: 6.6,
+  fat: 0,
+  per: afcdPer100g('peeled raw mature carrot', 'carrot-mature'),
+  source: priceTrackerSource,
+  note: 'One carrot is taken as about 100g.',
+});
+
+export const sweetPotato = product({
+  id: '147071',
+  slug: 'sweet-potato-gold',
+  name: 'Sweet Potato Gold (sold by weight)',
+  packageQuantity: 1000,
+  packageUnit: 'g',
+  priceAud: 4.9,
+  unitPriceLabel: '$4.90 / 1kg',
+  kj: 274,
+  protein: 1.4,
+  carbohydrates: 13.2,
+  fat: 0.2,
+  per: afcdPer100g('unpeeled raw orange-flesh sweet potato, to match the weight bought', 'sweet-potato-orange-flesh'),
+  source: priceTrackerSource,
+});
+
+export const freshBroccoli = product({
+  id: '134681',
+  slug: 'fresh-broccoli',
+  name: 'Fresh Broccoli (one head, about 340g)',
+  packageQuantity: 340,
+  packageUnit: 'g',
+  priceAud: 2.81,
+  unitPriceLabel: '$2.81 each',
+  kj: 134,
+  protein: 4,
+  carbohydrates: 1.2,
+  fat: 0.4,
+  per: afcdPer100g('raw fresh broccoli', 'broccoli-fresh'),
+  source: priceTrackerSource,
+  note: 'The price is per head. A medium head is taken as about 340g (the weight in the Grocerize listing for Broccoli Medium).',
+});
+
+export const babySpinachGrams = 250;
+
+export const babySpinach = product({
+  id: '524336',
+  slug: 'woolworths-baby-leaf-spinach-spinach',
+  name: 'Woolworths Baby Leaf Spinach 280g',
+  packageQuantity: 280,
+  packageUnit: 'g',
+  priceAud: 5,
+  unitPriceLabel: '$1.79 / 100g',
+  kj: 68,
+  protein: 2.8,
+  carbohydrates: 0,
+  fat: 0,
+  per: afcdPer100g('raw baby spinach', 'spinach-baby-fresh'),
+  source: priceTrackerSource,
+  note: 'Raw baby spinach has about 194mcg folate per 100g (USDA FoodData Central 168462), so 250g adds about 485mcg.',
+});

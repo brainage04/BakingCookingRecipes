@@ -191,7 +191,7 @@ describe('shopping list with meals', () => {
   const meals = recipes.filter((recipe) => recipe.group === 'meals').map((recipe) => recipe.slug);
   const onlyMeals = Object.fromEntries(recipes.map((recipe) => [recipe.slug, meals.includes(recipe.slug) ? 1 : 0]));
 
-  it('lists the default ingredients of all four meals', () => {
+  it('lists the default ingredients of all five meals', () => {
     const list = calculateShoppingList(shoppingRecipes, onlyMeals, {});
     const ids = list.rows.map((row) => row.product.id);
     for (const id of [
@@ -206,6 +206,9 @@ describe('shopping list with meals', () => {
       '577860',
       '220824',
       '758342',
+      '257531',
+      '147071',
+      '134681',
     ]) {
       expect(ids).toContain(id);
     }
@@ -224,6 +227,122 @@ describe('shopping list with meals', () => {
     const ids = list.rows.map((row) => row.product.id);
     expect(ids).toContain('919594');
     expect(ids).not.toContain('79369');
+  });
+});
+
+const BABY_SPINACH_GRAMS = 250;
+
+describe("shepherd's pie", () => {
+  const pieDefaults: Amount[] = [
+    { product: products.beefMinceExtraLean, grams: 500 },
+    { product: products.continentalShepherdsPieBase, grams: 50 },
+    { product: products.brownOnions, grams: 150 },
+    { product: products.carrots, grams: 100 },
+    { product: products.sunflowerOil, grams: 10 },
+    { product: products.sweetPotato, grams: 800 },
+    { product: products.skimMilk, grams: 60 },
+    { product: products.freshBroccoli, grams: 600 },
+  ];
+
+  it('serves 4 and uses exactly 1 carrot, not 1 to 2', () => {
+    const recipe = recipeFor('shepherds-pie');
+    expect(recipe.servingsPerBatch).toBe(4);
+    expect(recipe.sourceIngredients.filter((line) => /carrot/i.test(line))).toEqual(['1 carrot, diced']);
+    const carrot = recipe.ingredients.find((ingredient) => ingredient.key === 'carrot');
+    expect(carrot?.sourceAmount).toBe('1 carrot (about 100g)');
+    expect(carrot?.metricQuantity).toBe(100);
+    expect(recipe.sourceIngredients.join('\n')).not.toMatch(/1\s*[–-]\s*2/);
+  });
+
+  it('has the Continental base at $1.80 (Woolworths 257531), 500g mince, 800g sweet potato and 600g broccoli', () => {
+    expect(keysFor('shepherds-pie')).toEqual([
+      'mince-extra-lean',
+      'recipe-base',
+      'onion',
+      'carrot',
+      'oil',
+      'sweet-potato',
+      'milk',
+      'broccoli',
+    ]);
+    expect(products.continentalShepherdsPieBase.id).toBe('257531');
+    expect(products.continentalShepherdsPieBase.priceAud).toBe(1.8);
+    expect(gramsFor('shepherds-pie', 'mince-extra-lean')).toBe(500);
+    expect(gramsFor('shepherds-pie', 'sweet-potato')).toBe(800);
+    expect(gramsFor('shepherds-pie', 'broccoli')).toBe(600);
+    expect(gramsFor('shepherds-pie', 'milk')).toBe(60);
+  });
+
+  it('matches the panel arithmetic for both mince choices', () => {
+    expectBatch('shepherds-pie', {}, pieDefaults);
+    expectBatch('shepherds-pie', { mince: 'lean' }, [
+      { product: products.beefMinceLean, grams: 500 },
+      ...pieDefaults.slice(1),
+    ]);
+    expect(keysFor('shepherds-pie', { mince: 'lean' })).toContain('mince-lean');
+    expect(keysFor('shepherds-pie', { mince: 'lean' })).not.toContain('mince-extra-lean');
+  });
+
+  it('prices the batch from whole packs: 2 broccoli heads, 1 packet, 1 kg sweet potato', () => {
+    const recipe = recipeFor('shepherds-pie');
+    const list = calculateShoppingList([{ ...recipe, title: recipe.cardTitle }], { 'shepherds-pie': 1 }, {});
+    const packs = Object.fromEntries(list.rows.map((row) => [row.product.id, row.packageCount]));
+    expect(packs['134681']).toBe(2);
+    expect(packs['257531']).toBe(1);
+    expect(packs['147071']).toBe(1);
+  });
+});
+
+describe('baby spinach option', () => {
+  const folatePerBatchMcg = (BABY_SPINACH_GRAMS * 194) / 100;
+
+  it('is off by default in bolognese and butter chicken, so their numbers stay the same', () => {
+    expect(keysFor('spaghetti-bolognese')).not.toContain('spinach');
+    expect(keysFor('butter-chicken')).not.toContain('spinach');
+  });
+
+  it('adds 250g of baby spinach when ticked, about 485mcg folate a batch', () => {
+    expect(folatePerBatchMcg).toBe(485);
+    expect(gramsFor('spaghetti-bolognese', 'spinach', { spinach: true })).toBe(BABY_SPINACH_GRAMS);
+    for (const kit of ['classic', 'spicy', 'tikka']) {
+      expect(gramsFor('butter-chicken', 'spinach', { spinach: true, kit })).toBe(BABY_SPINACH_GRAMS);
+    }
+    expect(folatePerBatchMcg / recipeFor('spaghetti-bolognese').servingsPerBatch).toBeCloseTo(81, 0);
+    expect(folatePerBatchMcg / recipeFor('butter-chicken').servingsPerBatch).toBeCloseTo(97, 0);
+  });
+
+  it('adds only the spinach panel to the totals, and a pack to the shopping list', () => {
+    const spinach: Amount = { product: products.babySpinach, grams: BABY_SPINACH_GRAMS };
+    expectBatch('spaghetti-bolognese', { spinach: true }, [
+      { product: products.beefMinceExtraLean, grams: 1000 },
+      { product: products.donShortCutBacon, grams: 500 },
+      { product: products.dolmioTomatoOnionRoastGarlic, grams: 500 },
+      spinach,
+    ]);
+    expectBatch('butter-chicken', { spinach: true, kit: 'tikka' }, [
+      { product: products.spiceTailorOriginalTikkaMasala, grams: 600 },
+      { product: products.chickenBreast, grams: 1576 },
+      { product: products.whiteRice, grams: 550 * 0.78 },
+      spinach,
+    ]);
+    const recipe = recipeFor('butter-chicken');
+    const list = calculateShoppingList(
+      [{ ...recipe, title: recipe.cardTitle }],
+      { 'butter-chicken': 1 },
+      {},
+      { 'butter-chicken': { ...optionDefaults(recipe.options), spinach: true } },
+    );
+    expect(list.rows.find((row) => row.product.id === '524336')?.packageCount).toBe(1);
+  });
+
+  it('is offered as a checkbox in both recipes, naming the 250g', () => {
+    for (const slug of ['spaghetti-bolognese', 'butter-chicken']) {
+      const option = recipeFor(slug).options?.find((candidate) => candidate.key === 'spinach');
+      expect(option?.kind).toBe('toggle');
+      expect(option?.label).toContain('250g baby spinach');
+      expect(option?.hint).toContain('485mcg');
+      expect(recipeFor(slug).sourceIngredients.some((line) => line.startsWith('250g baby spinach'))).toBe(true);
+    }
   });
 });
 

@@ -1,5 +1,7 @@
 import { mealIngredient } from './mealIngredient';
 import {
+  babySpinach,
+  babySpinachGrams,
   chickenBreast,
   chickenThigh,
   mealPriceDate,
@@ -64,6 +66,13 @@ export const options: readonly RecipeOption[] = [
     label: "Cook with the kit's oil step (1 tbsp sunflower oil per kit)",
     defaultValue: false,
   },
+  {
+    kind: 'toggle',
+    key: 'spinach',
+    label: `Wilt in ${babySpinachGrams}g baby spinach at the end`,
+    defaultValue: false,
+    hint: 'Palak-style. About 485mcg folate per batch, or about 97mcg per container. It wilts in about 1 minute.',
+  },
 ];
 
 export const sourceIngredients = [
@@ -71,6 +80,7 @@ export const sourceIngredients = [
   `${exampleBatch.chickenGrams}g raw chicken breast or chicken thigh`,
   `${exampleBatch.riceMillilitres}mL uncooked white rice, measured in a cup (about ${riceGrams}g)`,
   `${exampleBatch.oilTablespoons} tbsp sunflower oil, optional (1 tbsp per kit)`,
+  `${babySpinachGrams}g baby spinach, optional, wilted in at the end`,
 ] as const;
 
 export const sourceInstructions = [
@@ -78,6 +88,7 @@ export const sourceInstructions = [
   "Heat 1 tbsp of oil in a pan per kit, add the kit's spices and cook for 20 seconds.",
   'Add the chicken and brown lightly. Add the base sauce and simmer for 1 to 2 minutes.',
   'Stir in the main sauce and simmer for 3 to 5 minutes, or until the chicken is cooked through.',
+  `Optional: stir in ${babySpinachGrams}g of baby spinach after the main sauce and wilt it for about 1 minute.`,
   'Cook the rice. Split the chicken, sauce and rice into 5 equal portions: one plate and 4 meal-prep containers.',
 ] as const;
 
@@ -89,6 +100,7 @@ export const sourceNotes = [
   'Woolworths calls the mild kit Classic Butter Chicken. The Original Butter Chicken made on 23 November is taken as that kit.',
   'Rice is taken as 0.78g per mL when uncooked (USDA FoodData Central, via https://cookingcalculator.app/ingredients/white-rice). A cup packed tighter, at 0.85g per mL, would add about 27 kcal to each container.',
   'Chicken is counted raw and rice uncooked, as the panels list them. Cooking changes only the water, so the totals stay the same.',
+  `Baby spinach is 194mcg of folate per 100g raw (USDA FoodData Central 168462), so ${babySpinachGrams}g is about 485mcg a batch. Its price is the last one pantrypartner.com.au recorded for Woolworths (2 December 2026), because the Woolworths site was offline.`,
 ] as const;
 
 const kitIngredients = [
@@ -153,5 +165,13 @@ export const ingredients: IngredientChoice[] = [
     quantity: exampleBatch.oilTablespoons * ML_PER_TABLESPOON,
     product: sunflowerOil,
     when: { option: 'oil', equals: true },
+  }),
+  mealIngredient({
+    key: 'spinach',
+    label: 'Baby spinach',
+    sourceAmount: `${babySpinachGrams}g`,
+    quantity: babySpinachGrams,
+    product: babySpinach,
+    when: { option: 'spinach', equals: true },
   }),
 ];

@@ -4,6 +4,7 @@ import * as butterChickenData from './butterChicken';
 import * as cookieData from './cookies';
 import * as icedCoffeeData from './icedCoffee';
 import * as proteinIceCreamData from './proteinIceCream';
+import * as shepherdsPieData from './shepherdsPie';
 import type { IngredientChoice, RecipeOption } from './types';
 
 export interface RecipeMeta {
@@ -176,7 +177,7 @@ export const recipes: readonly RecipePageData[] = [
     servingPlural: 'containers',
     massLabel: 'Raw weight',
     massDescription:
-      'One batch is the whole pan split into 5 equal containers: one plate and 4 for meal prep. Weight is raw chicken, uncooked rice and the kits.',
+      'One batch is the whole pan split into 5 equal containers: one plate and 4 for meal prep. Weight is raw chicken, uncooked rice, the kits and any baby spinach added.',
     unavailableNutritionNote: 'Chicken is counted raw and rice uncooked.',
     alternativeControls: [],
     options: butterChickenData.options,
@@ -198,9 +199,32 @@ export const recipes: readonly RecipePageData[] = [
     servingSingular: 'serve',
     servingPlural: 'serves',
     massLabel: 'Raw weight',
-    massDescription: `The serve count is ${bologneseData.servesPerBatch}, a placeholder. Weight is raw mince and bacon, the jar and any dry pasta added.`,
+    massDescription: `The serve count is ${bologneseData.servesPerBatch}, a placeholder. Weight is raw mince and bacon, the jar and any baby spinach or dry pasta added.`,
     unavailableNutritionNote: 'Mince and bacon are counted raw.',
     alternativeControls: [],
     options: bologneseData.options,
+  },
+  {
+    slug: 'shepherds-pie',
+    group: 'meals',
+    navTitle: "Shepherd's pie",
+    cardTitle: "Shepherd's Pie",
+    pageTitle: "Shepherd's Pie",
+    description:
+      "Shepherd's pie from a Continental Recipe Base with 500g of lean beef mince, sweet potato mash and steamed broccoli, with live nutrition and Woolworths costs.",
+    meta: shepherdsPieData.recipeMeta,
+    sources: shepherdsPieData.sources,
+    sourceIngredients: shepherdsPieData.sourceIngredients,
+    sourceInstructions: shepherdsPieData.sourceInstructions,
+    notes: shepherdsPieData.sourceNotes,
+    ingredients: shepherdsPieData.ingredients,
+    servingsPerBatch: shepherdsPieData.servesPerBatch,
+    servingSingular: 'serve',
+    servingPlural: 'serves',
+    massLabel: 'Raw weight',
+    massDescription: `One batch is the whole pie and the broccoli, split into ${shepherdsPieData.servesPerBatch} serves. Weight is raw mince, vegetables, the recipe base, oil and milk, without the water.`,
+    unavailableNutritionNote: 'Mince and vegetables are counted raw. Water counts as zero.',
+    alternativeControls: [],
+    options: shepherdsPieData.options,
   },
 ];
