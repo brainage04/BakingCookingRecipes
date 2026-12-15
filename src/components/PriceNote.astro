@@ -11,12 +11,12 @@ const dates = Array.from(new Set(Astro.props.priceDates)).sort();
 ---
 
 <p class="price-note muted">
-  Woolworths online prices observed {
-    dates.map((date, index) => (
-      <>
-        {index > FIRST_INDEX && ', '}
-        <time datetime={date}>{dateFormat.format(new Date(`${date}T00:00:00Z`))}</time>
-      </>
-    ))
-  }. In-store prices can differ until you select your store in Woolworths.
+  Woolworths online prices observed{' '}
+  {dates.map((date, index) => (
+    <>
+      {index > FIRST_INDEX && ', '}
+      <time datetime={date}>{dateFormat.format(new Date(`${date}T00:00:00Z`))}</time>
+    </>
+  ))}
+  . In-store prices can differ until you select your store in Woolworths.
 </p>

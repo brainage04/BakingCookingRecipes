@@ -215,7 +215,7 @@
 .option-list {
   grid-area: options;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 1rem 1.5rem;
   align-content: start;
 }
@@ -414,6 +414,20 @@ ol li + li {
 
 .price-note {
   margin: 0;
+}
+
+.recipe-source,
+.price-note,
+.control-card label span {
+  text-wrap: balance;
+}
+
+@media (width > 640px) {
+  #calculator th:nth-child(5),
+  #ingredient-rows td[data-label='Used cost'] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 @media (max-width: 640px) {

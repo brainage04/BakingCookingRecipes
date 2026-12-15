@@ -30,51 +30,44 @@ const alternativeControls = Array.from(
       <p id="shopping-summary-status" class="sr-only" role="status"></p>
       <div class="shopping-controls">
         <div class="shopping-batches" role="group" aria-label="Recipe batch counts">
-          {
-            shoppingRecipes.map((recipe) => (
-              <div
-                class="control-card"
-                data-recipe-options={recipe.options.length > NO_ITEMS ? recipe.slug : undefined}
-              >
-                <label class="field" for={`batch-${recipe.slug}`}>
-                  <span>{recipe.title} batches</span>
-                  <input
-                    id={`batch-${recipe.slug}`}
-                    data-recipe-batches={recipe.slug}
-                    type="number"
-                    min="0"
-                    step="any"
-                    inputmode="decimal"
-                    value="1"
-                  />
-                </label>
-                {recipe.options.length > NO_ITEMS && (
-                  <details class="recipe-options">
-                    <summary>{recipe.title} options</summary>
-                    <div class="option-list">
-                      <OptionControls options={recipe.options} prefix={`shopping-${recipe.slug}`} />
-                    </div>
-                  </details>
-                )}
-              </div>
-            ))
-          }
+          {shoppingRecipes.map((recipe) => (
+            <div class="control-card" data-recipe-options={recipe.options.length > NO_ITEMS ? recipe.slug : undefined}>
+              <label class="field" for={`batch-${recipe.slug}`}>
+                <span>{recipe.title} batches</span>
+                <input
+                  id={`batch-${recipe.slug}`}
+                  data-recipe-batches={recipe.slug}
+                  type="number"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  value="1"
+                />
+              </label>
+              {recipe.options.length > NO_ITEMS && (
+                <details class="recipe-options">
+                  <summary>{recipe.title} options</summary>
+                  <div class="option-list">
+                    <OptionControls options={recipe.options} prefix={`shopping-${recipe.slug}`} />
+                  </div>
+                </details>
+              )}
+            </div>
+          ))}
         </div>
 
         <div class="control-card toggle-list shopping-toggles" role="group" aria-label="Ingredient alternatives">
-          {
-            alternativeControls.map((control) => (
-              <label>
-                <input
-                  id={`combined-toggle-${control.key}`}
-                  data-alternative-key={control.key}
-                  type="checkbox"
-                  checked={control.defaultChecked}
-                />
-                <span>{control.label}</span>
-              </label>
-            ))
-          }
+          {alternativeControls.map((control) => (
+            <label>
+              <input
+                id={`combined-toggle-${control.key}`}
+                data-alternative-key={control.key}
+                type="checkbox"
+                checked={control.defaultChecked}
+              />
+              <span>{control.label}</span>
+            </label>
+          ))}
         </div>
 
         <div class="shopping-summary" role="group" aria-label="Shopping list totals">
@@ -113,6 +106,5 @@ const alternativeControls = Array.from(
     id="shopping-data"
     set:html={JSON.stringify({ recipes: shoppingRecipes, alternativeControls })}
   />
-
   <script src="../scripts/shoppingList.ts"></script>
 </SiteLayout>

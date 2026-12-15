@@ -35,14 +35,12 @@ const sources = recipe.sources ?? [{ name: recipe.meta.sourceName, url: recipe.m
   <div class="site-stack">
     <p class="recipe-source">
       Source:{' '}
-      {
-        sources.map((source, index) => (
-          <>
-            {index > FIRST_INDEX && ' · '}
-            {source.url ? <a href={source.url}>{source.name}</a> : source.name}
-          </>
-        ))
-      }
+      {sources.map((source, index) => (
+        <>
+          {index > FIRST_INDEX && ' · '}
+          {source.url ? <a href={source.url}>{source.name}</a> : source.name}
+        </>
+      ))}
     </p>
     <TerminalPanel title="Calculator" class="stack" id="calculator">
       <p id="calculator-summary" class="sr-only" role="status"></p>
@@ -54,30 +52,26 @@ const sources = recipe.sources ?? [{ name: recipe.meta.sourceName, url: recipe.m
           </label>
         </div>
 
-        {
-          recipe.alternativeControls.length > NO_ITEMS && (
-            <div class="control-card toggle-list" role="group" aria-label="Ingredient alternatives">
-              {recipe.alternativeControls.map((control) => (
-                <label>
-                  <input
-                    id={`toggle-${control.key}`}
-                    data-alternative-key={control.key}
-                    type="checkbox"
-                    checked={control.defaultChecked}
-                  />
-                  <span>{control.label}</span>
-                </label>
-              ))}
-            </div>
-          )
-        }
-        {
-          options.length > NO_ITEMS && (
-            <div class="control-card option-list" role="group" aria-label="Recipe options" data-recipe-options>
-              <OptionControls options={options} prefix="option" />
-            </div>
-          )
-        }
+        {recipe.alternativeControls.length > NO_ITEMS && (
+          <div class="control-card toggle-list" role="group" aria-label="Ingredient alternatives">
+            {recipe.alternativeControls.map((control) => (
+              <label>
+                <input
+                  id={`toggle-${control.key}`}
+                  data-alternative-key={control.key}
+                  type="checkbox"
+                  checked={control.defaultChecked}
+                />
+                <span>{control.label}</span>
+              </label>
+            ))}
+          </div>
+        )}
+        {options.length > NO_ITEMS && (
+          <div class="control-card option-list" role="group" aria-label="Recipe options" data-recipe-options>
+            <OptionControls options={options} prefix="option" />
+          </div>
+        )}
         <StatCard class="stat-cookies" label={servingPluralTitle} valueId="servings-output" />
         <StatCard
           class="stat-dough"
@@ -138,46 +132,43 @@ const sources = recipe.sources ?? [{ name: recipe.meta.sourceName, url: recipe.m
 
     <TerminalPanel title="Ingredients" id="recipe">
       <ul>
-        {recipe.sourceIngredients.map((ingredient) => <li>{ingredient}</li>)}
+        {recipe.sourceIngredients.map((ingredient) => (
+          <li>{ingredient}</li>
+        ))}
       </ul>
     </TerminalPanel>
 
-    {
-      recipe.sourceInstructions.length > NO_ITEMS && (
-        <TerminalPanel title="Instructions">
-          <ol>
-            {recipe.sourceInstructions.map((step) => (
-              <li>{step}</li>
-            ))}
-          </ol>
-        </TerminalPanel>
-      )
-    }
+    {recipe.sourceInstructions.length > NO_ITEMS && (
+      <TerminalPanel title="Instructions">
+        <ol>
+          {recipe.sourceInstructions.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      </TerminalPanel>
+    )}
 
-    {
-      recipe.notes && recipe.notes.length > NO_ITEMS && (
-        <TerminalPanel title="Notes" class="recipe-notes">
-          <ul>
-            {recipe.notes.map((note) => (
-              <li>
-                {noteParts(note).map((part) =>
-                  part.href ? (
-                    <a href={part.href} target="_blank" rel="noreferrer">
-                      {part.text}
-                    </a>
-                  ) : (
-                    part.text
-                  ),
-                )}
-              </li>
-            ))}
-          </ul>
-        </TerminalPanel>
-      )
-    }
+    {recipe.notes && recipe.notes.length > NO_ITEMS && (
+      <TerminalPanel title="Notes" class="recipe-notes">
+        <ul>
+          {recipe.notes.map((note) => (
+            <li>
+              {noteParts(note).map((part) =>
+                part.href ? (
+                  <a href={part.href} target="_blank" rel="noreferrer">
+                    {part.text}
+                  </a>
+                ) : (
+                  part.text
+                ),
+              )}
+            </li>
+          ))}
+        </ul>
+      </TerminalPanel>
+    )}
   </div>
 
   <script is:inline type="application/json" id="calculator-data" set:html={JSON.stringify(calculatorData)} />
-
   <script src="../scripts/recipeCalculator.ts"></script>
 </SiteLayout>
