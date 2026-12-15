@@ -93,14 +93,16 @@
   gap: clamp(1rem, 2vw, 1.35rem);
 }
 
-.shopping-batches > .control-card {
-  display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
-  row-gap: 0;
+.shopping-batches {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 }
 
-.shopping-batches .field,
+@media (width > 760px) {
+  .shopping-batches > .control-card > .field > span {
+    min-block-size: 2lh;
+  }
+}
+
 .option-field .field {
   grid-template-rows: 1fr auto;
 }
