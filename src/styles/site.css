@@ -238,8 +238,14 @@
 }
 
 /* A select's labels are long; on its own row the Dolmio label stays whole wherever the card is wide enough. */
-.option-field--wide {
+.option-field--wide,
+.option-list:has(.option-check) > .option-field:has(> .field) {
   grid-column: 1 / -1;
+}
+
+.option-field:has(> fieldset) + .option-field:has(> .option-check),
+.option-field:has(> .option-check) + .option-field:has(> fieldset) {
+  grid-column-start: 1;
 }
 
 .option-field {
