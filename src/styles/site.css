@@ -88,21 +88,22 @@
 .shopping-batches,
 .shopping-summary {
   display: grid;
-  grid-auto-rows: 1fr;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.35rem);
 }
 
-.shopping-batches {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+.shopping-batches > .control-card {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
 }
 
-@media (width > 760px) {
-  .shopping-batches > .control-card > .field > span {
-    min-block-size: 2lh;
-  }
+.shopping-batches > .control-card > .field:only-child {
+  grid-row: 1 / -1;
 }
 
+.shopping-batches .field,
 .option-field .field {
   grid-template-rows: 1fr auto;
 }
@@ -127,7 +128,6 @@
   --calculator-card-min: 15rem;
   --calculator-gap: 1.35rem;
   display: grid;
-  grid-auto-rows: 1fr;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'batch'
@@ -334,7 +334,6 @@ select:focus-visible {
 
 .toggle-list {
   display: grid;
-  align-content: start;
   gap: 0.75rem;
   grid-area: toggles;
 }
@@ -352,10 +351,6 @@ select:focus-visible {
   block-size: 1rem;
   margin: 0.25em 0 0;
   accent-color: var(--accent-secondary);
-}
-
-.stat-card {
-  align-content: start;
 }
 
 .stat-cookies {
