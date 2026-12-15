@@ -2,7 +2,7 @@ import type { SiteConfig } from '@brainage04/astro-shell/config';
 import { recipes } from './data/recipes';
 
 export const siteConfig = {
-  siteName: 'BakingCookingRecipes',
+  siteName: 'Baking Cooking Recipes',
   drawerTitle: false,
   description: 'Recipe batch scalers, Woolworths cost calculators, substitutions, and bake notes.',
   navItems: [

@@ -2,6 +2,7 @@
 import SiteLayout from '@brainage04/astro-shell/components/SiteLayout.astro';
 import { withBase } from '@brainage04/astro-shell/withBase';
 import { recipes } from '../data/recipes';
+import { siteConfig } from '../site.config';
 
 const shoppingHref = withBase('/shopping-list/');
 const bakingRecipes = recipes.filter((recipe) => recipe.group === 'baking');
@@ -10,7 +11,7 @@ const mealRecipes = recipes.filter((recipe) => recipe.group === 'meals');
 
 <SiteLayout description="Recipe calculators for cookies and brownies with Woolworths cost estimates, protein ice cream, iced coffee, butter chicken, bolognese and shepherd's pie meals with live nutrition.">
   <div class="recipes-home">
-    <h1 class="sr-only">BakingCookingRecipes</h1>
+    <h1 class="sr-only">{siteConfig.siteName}</h1>
 
     <section class="home-section" aria-labelledby="recipes-title">
       <h2 id="recipes-title">Recipes</h2>
