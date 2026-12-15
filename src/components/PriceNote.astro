@@ -16,7 +16,7 @@ const dates = Array.from(new Set(Astro.props.priceDates)).sort();
     <>
       {index > FIRST_INDEX && ', '}
       <time datetime={date}>{dateFormat.format(new Date(`${date}T00:00:00Z`))}</time>
-      {date === dates.at(-1) && '.'}
+      {date === dates.at(-1) && '. '}
     </>
   ))}
   In-store prices can differ until you select your store in Woolworths.
