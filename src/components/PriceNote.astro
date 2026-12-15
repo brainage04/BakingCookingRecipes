@@ -8,15 +8,18 @@ export interface Props {
 
 const dateFormat = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' });
 const dates = Array.from(new Set(Astro.props.priceDates)).sort();
+const LAST_INDEX = -1;
+const lastDate = dates.at(LAST_INDEX);
 ---
 
 <p class="price-note muted">
-  Woolworths online prices observed {
-    dates.map((date, index) => (
-      <>
-        {index > FIRST_INDEX && ', '}
-        <time datetime={date}>{dateFormat.format(new Date(`${date}T00:00:00Z`))}</time>
-      </>
-    ))
-  }. In-store prices can differ until you select your store in Woolworths.
+  Woolworths online prices observed{' '}
+  {dates.map((date, index) => (
+    <>
+      {index > FIRST_INDEX && ', '}
+      <time datetime={date}>{dateFormat.format(new Date(`${date}T00:00:00Z`))}</time>
+      {date === lastDate && '. '}
+    </>
+  ))}
+  In-store prices can differ until you select your store in Woolworths.
 </p>

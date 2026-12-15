@@ -10,86 +10,82 @@ export interface Props {
 const { options, prefix } = Astro.props;
 ---
 
-{
-  options.map((option) => {
-    const id = `${prefix}-${option.key}`;
-    return (
-      <div
-        class:list={['option-field', option.kind === 'choice' && option.control === 'select' && 'option-field--wide']}
-      >
-        {option.kind === 'toggle' && (
-          <label class="option-check">
-            <input
-              id={id}
-              aria-describedby={option.hint ? `${id}-hint` : undefined}
-              type="checkbox"
-              data-option-key={option.key}
-              data-option-kind="toggle"
-              checked={option.defaultValue}
-            />
-            <span>{option.label}</span>
-          </label>
-        )}
-        {option.kind === 'choice' && option.control === 'radio' && (
-          <fieldset aria-describedby={option.hint ? `${id}-hint` : undefined}>
-            <legend>{option.label}</legend>
+{options.map((option) => {
+  const id = `${prefix}-${option.key}`;
+  return (
+    <div class:list={['option-field', option.kind === 'choice' && option.control === 'select' && 'option-field--wide']}>
+      {option.kind === 'toggle' && (
+        <label class="option-check">
+          <input
+            id={id}
+            aria-describedby={option.hint ? `${id}-hint` : undefined}
+            type="checkbox"
+            data-option-key={option.key}
+            data-option-kind="toggle"
+            checked={option.defaultValue}
+          />
+          <span>{option.label}</span>
+        </label>
+      )}
+      {option.kind === 'choice' && option.control === 'radio' && (
+        <fieldset aria-describedby={option.hint ? `${id}-hint` : undefined}>
+          <legend>{option.label}</legend>
+          {option.choices.map((choice) => (
+            <label class="option-check">
+              <input
+                type="radio"
+                name={id}
+                value={choice.value}
+                data-option-key={option.key}
+                data-option-kind="choice"
+                checked={choice.value === option.defaultValue}
+              />
+              <span>{choice.label}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
+      {option.kind === 'choice' && option.control === 'select' && (
+        <label class="field" for={id}>
+          <span>{option.label}</span>
+          <select
+            id={id}
+            aria-describedby={option.hint ? `${id}-hint` : undefined}
+            data-option-key={option.key}
+            data-option-kind="choice"
+          >
             {option.choices.map((choice) => (
-              <label class="option-check">
-                <input
-                  type="radio"
-                  name={id}
-                  value={choice.value}
-                  data-option-key={option.key}
-                  data-option-kind="choice"
-                  checked={choice.value === option.defaultValue}
-                />
-                <span>{choice.label}</span>
-              </label>
+              <option value={choice.value} selected={choice.value === option.defaultValue}>
+                {choice.label}
+              </option>
             ))}
-          </fieldset>
-        )}
-        {option.kind === 'choice' && option.control === 'select' && (
-          <label class="field" for={id}>
-            <span>{option.label}</span>
-            <select
-              id={id}
-              aria-describedby={option.hint ? `${id}-hint` : undefined}
-              data-option-key={option.key}
-              data-option-kind="choice"
-            >
-              {option.choices.map((choice) => (
-                <option value={choice.value} selected={choice.value === option.defaultValue}>
-                  {choice.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        {option.kind === 'amount' && (
-          <label class="field" for={id}>
-            <span>
-              {option.label} ({option.unit})
-            </span>
-            <input
-              id={id}
-              aria-describedby={option.hint ? `${id}-hint` : undefined}
-              type="number"
-              min={option.min}
-              max={option.max}
-              step="any"
-              inputmode="decimal"
-              value={option.defaultValue}
-              data-option-key={option.key}
-              data-option-kind="amount"
-            />
-          </label>
-        )}
-        {option.hint && (
-          <small class="muted" id={`${id}-hint`}>
-            {option.hint}
-          </small>
-        )}
-      </div>
-    );
-  })
-}
+          </select>
+        </label>
+      )}
+      {option.kind === 'amount' && (
+        <label class="field" for={id}>
+          <span>
+            {option.label} ({option.unit})
+          </span>
+          <input
+            id={id}
+            aria-describedby={option.hint ? `${id}-hint` : undefined}
+            type="number"
+            min={option.min}
+            max={option.max}
+            step="any"
+            inputmode="decimal"
+            value={option.defaultValue}
+            data-option-key={option.key}
+            data-option-kind="amount"
+          />
+        </label>
+      )}
+      {option.hint && (
+        <small class="muted" id={`${id}-hint`}>
+          {option.hint}
+        </small>
+      )}
+    </div>
+  );
+})}

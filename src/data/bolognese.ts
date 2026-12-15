@@ -42,7 +42,7 @@ export const options: readonly RecipeOption[] = [
     kind: 'choice',
     key: 'jar',
     label: 'Dolmio pasta sauce, 500g jar',
-    control: 'select',
+    control: 'radio',
     defaultValue: 'tomato-onion-roast-garlic',
     choices: [
       { value: 'tomato-onion-roast-garlic', label: 'Extra Tomato, Onion and Roast Garlic (usual jar)' },

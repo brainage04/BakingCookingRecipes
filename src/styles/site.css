@@ -31,6 +31,7 @@
 
 .recipe-grid {
   display: grid;
+  grid-auto-rows: 1fr;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
@@ -89,6 +90,22 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.35rem);
+}
+
+.shopping-batches > .control-card {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.shopping-batches > .control-card > .field:only-child {
+  grid-row: 1 / -1;
+}
+
+.shopping-batches .field,
+.option-field .field {
+  grid-template-rows: 1fr auto;
 }
 
 .toggle-list.shopping-toggles {
@@ -180,7 +197,8 @@
   .calculator-grid {
     grid-template-columns: repeat(3, minmax(var(--calculator-card-min), 1fr));
     grid-template-areas:
-      'batch toggles toggles'
+      'batch batch batch'
+      'toggles toggles toggles'
       'cookies calories-batch macros-batch'
       'dough calories-serving macros-serving'
       'used-cost basket basket';
@@ -199,7 +217,8 @@
   .calculator-grid {
     grid-template-columns: repeat(4, minmax(var(--calculator-card-min), 1fr));
     grid-template-areas:
-      'batch batch toggles toggles'
+      'batch batch batch batch'
+      'toggles toggles toggles toggles'
       'cookies calories-batch macros-batch used-cost'
       'dough calories-serving macros-serving basket';
   }
@@ -215,21 +234,32 @@
 .option-list {
   grid-area: options;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 1rem 1.5rem;
   align-content: start;
 }
 
 /* A select's labels are long; on its own row the Dolmio label stays whole wherever the card is wide enough. */
-.option-field--wide {
+.option-field--wide,
+.option-list:has(.option-check) > .option-field:has(> .field) {
   grid-column: 1 / -1;
+}
+
+.option-field:has(> fieldset) + .option-field:has(> .option-check),
+.option-field:has(> .option-check) + .option-field:has(> fieldset) {
+  grid-column-start: 1;
 }
 
 .option-field {
   display: grid;
+  grid-row: span 2;
   gap: 0.4rem;
   align-content: start;
   min-width: 0;
+}
+
+.option-field:has(> .field) {
+  grid-template-rows: subgrid;
 }
 
 .option-field fieldset {
@@ -300,7 +330,6 @@ select:focus-visible {
 
 .batch-card {
   grid-area: batch;
-  align-self: stretch;
 }
 
 .toggle-list {
@@ -376,7 +405,7 @@ table {
 
 th,
 td {
-  padding: 0.75rem 0.85rem;
+  padding: 0.75rem;
   border-block-end: 1px solid color-mix(in srgb, var(--foreground2) 24%, transparent);
   text-align: left;
   vertical-align: top;
@@ -414,6 +443,28 @@ ol li + li {
 
 .price-note {
   margin: 0;
+}
+
+.recipe-source,
+.price-note,
+.control-card label span {
+  text-wrap: balance;
+}
+
+@media (pointer: coarse) {
+  .table-wrap--stack td a {
+    display: block;
+    min-block-size: var(--control-height);
+    align-content: center;
+  }
+}
+
+@media (width > 640px) {
+  #calculator th:nth-child(5),
+  #ingredient-rows td[data-label='Used cost'] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 @media (max-width: 640px) {
