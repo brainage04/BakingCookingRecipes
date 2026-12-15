@@ -3,7 +3,6 @@ import { recipes } from './data/recipes';
 
 export const siteConfig = {
   siteName: 'Baking Cooking Recipes',
-  drawerTitle: false,
   description: 'Recipe batch scalers, Woolworths cost calculators, substitutions, and bake notes.',
   navItems: [
     { name: 'Home', href: '/', pinned: true },
