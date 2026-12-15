@@ -92,17 +92,20 @@
   gap: clamp(1rem, 2vw, 1.35rem);
 }
 
-.shopping-batches > .control-card,
-.option-list > .option-field:has(> .field) {
+.shopping-batches > .control-card {
   display: grid;
   grid-row: span 2;
   grid-template-rows: subgrid;
   row-gap: 0;
 }
 
-.shopping-batches > .control-card > .field,
-.option-list > .option-field > .field {
-  align-self: end;
+.shopping-batches > .control-card > .field:only-child {
+  grid-row: 1 / -1;
+}
+
+.shopping-batches .field,
+.option-field .field {
+  grid-template-rows: 1fr auto;
 }
 
 .toggle-list.shopping-toggles {
@@ -241,9 +244,14 @@
 
 .option-field {
   display: grid;
+  grid-row: span 2;
   gap: 0.4rem;
   align-content: start;
   min-width: 0;
+}
+
+.option-field:has(> .field) {
+  grid-template-rows: subgrid;
 }
 
 .option-field fieldset {
