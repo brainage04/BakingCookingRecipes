@@ -33,6 +33,7 @@ const sources = recipe.sources ?? [{ name: recipe.meta.sourceName, url: recipe.m
 
 <SiteLayout title={recipe.pageTitle} description={recipe.description}>
   <div class="site-stack">
+    <h1 class="sr-only">{recipe.meta.title}</h1>
     <p class="recipe-source">
       Source:{' '}
       {sources.map((source, index) => (
