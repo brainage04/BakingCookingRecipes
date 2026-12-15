@@ -92,6 +92,19 @@
   gap: clamp(1rem, 2vw, 1.35rem);
 }
 
+.shopping-batches > .control-card,
+.option-list > .option-field:has(> .field) {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.shopping-batches > .control-card > .field,
+.option-list > .option-field > .field {
+  align-self: end;
+}
+
 .toggle-list.shopping-toggles {
   grid-area: auto;
 }
