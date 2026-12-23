@@ -3,6 +3,7 @@ import type { IngredientChoice, ProductChoice } from '../data/types';
 import { ingredients as cookieIngredients } from '../data/cookies';
 import { recipes, type AlternativeControl } from '../data/recipes';
 import {
+  basketFor,
   calculateRecipe,
   calculateShoppingList,
   caloriesForBatch,
@@ -162,6 +163,43 @@ describe('recipe calculations', () => {
     expect(formatQuantity(2, 'egg')).toBe('2 eggs');
     expect(formatQuantity(1, 'yolk')).toBe('1 yolk');
     expect(formatQuantity(3, 'yolk')).toBe('3 yolks');
+  });
+
+  it('does not buy an extra pack when summed quantities carry floating-point noise', () => {
+    const cookies = recipes.find(({ slug }) => slug === 'cookies');
+    const brownies = recipes.find(({ slug }) => slug === 'brownies');
+    if (!cookies || !brownies) throw new Error('Missing baking recipes.');
+    const sugar = calculateShoppingList(
+      [cookies, brownies].map((recipe) => ({ ...recipe, title: recipe.cardTitle })),
+      { cookies: 2.3, brownies: 4.4 },
+      { stevia: false, brownMonkfruit: false, proteinFlour: false },
+    ).rows.find(({ product }) => product.name === 'Essentials White Sugar 1kg');
+
+    expect(sugar?.quantity).toBeCloseTo(1000);
+    expect(sugar).toMatchObject({ packageCount: 1, basketCost: 1.8 });
+    expect(basketFor(standardProduct, 110.00000000000001)).toEqual({ packageCount: 2, cost: 4 });
+    expect(basketFor({ ...standardProduct, packageQuantity: 110 }, 1.1 * 100)).toEqual({ packageCount: 1, cost: 2 });
+    expect(basketFor(standardProduct, 100.5)).toEqual({ packageCount: 2, cost: 4 });
+  });
+
+  it('pluralises counts by the displayed number, not the unrounded one', () => {
+    expect(formatQuantity(1.04, 'egg')).toBe('1 egg');
+    expect(formatQuantity(0.96, 'yolk')).toBe('1 yolk');
+    expect(formatQuantity(1.06, 'egg')).toBe('1.1 eggs');
+    expect(formatQuantity(0, 'egg')).toBe('0 eggs');
+  });
+
+  it('shares one basket when the same ingredient is listed twice', () => {
+    const result = calculateRecipe([ingredient, ingredient], [], {}, 1, 1);
+    const shopping = calculateShoppingList(
+      [{ slug: 'dup', title: 'Dup', ingredients: [ingredient, ingredient], alternativeControls: [] }],
+      { dup: 1 },
+      {},
+    );
+
+    expect(result.rows.map(({ basket }) => basket)).toEqual([{ packageCount: 1, cost: 2 }, { sharedWith: 'Sugar' }]);
+    expect(result.basketTotal).toBe(2);
+    expect(result.basketTotal).toBe(shopping.basketTotal);
   });
 
   it('keeps configured recipe data and calculated totals valid', () => {

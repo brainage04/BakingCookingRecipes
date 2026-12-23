@@ -8,7 +8,7 @@ import type {
   RecipeOption,
   Unit,
 } from '../data/types';
-import { NO_AMOUNT, NUTRITION_BASIS_GRAMS, SINGULAR_COUNT, WHOLE_BATCH } from './constants';
+import { NO_AMOUNT, NUTRITION_BASIS_GRAMS, PACK_RATIO_PRECISION, SINGULAR_COUNT, WHOLE_BATCH } from './constants';
 
 export type AlternativeState = Readonly<Record<string, boolean>>;
 
@@ -86,7 +86,7 @@ export function normalizeBatchInput(value: string): number {
 export function formatQuantity(value: number, unit: MetricUnit): string {
   const formatted = Number.isInteger(value) ? String(value) : quantityNumber.format(value);
   if (unit === 'g' || unit === 'ml') return `${formatted}${unit}`;
-  return `${formatted} ${value === SINGULAR_COUNT ? unit : `${unit}s`}`;
+  return `${formatted} ${formatted === String(SINGULAR_COUNT) ? unit : `${unit}s`}`;
 }
 
 export function optionDefaults(options: readonly RecipeOption[] = []): OptionState {
@@ -144,9 +144,13 @@ export function usedCost(product: ProductChoice, quantity: number): number {
   return (quantity * product.priceAud) / product.packageQuantity;
 }
 
-/** `quantity` is in the product's package unit. */
+/**
+ * `quantity` is in the product's package unit. The pack ratio is rounded before `Math.ceil` so floating-point noise
+ * from summing fractional batches (1000.0000000000001g of a 1kg bag) does not buy an extra pack.
+ */
 export function basketFor(product: ProductChoice, quantity: number): BasketCalculation {
-  const packageCount = Math.ceil(quantity / product.packageQuantity);
+  const packs = Math.round((quantity / product.packageQuantity) * PACK_RATIO_PRECISION) / PACK_RATIO_PRECISION;
+  const packageCount = Math.ceil(packs);
   return { packageCount, cost: packageCount * product.priceAud };
 }
 
@@ -197,18 +201,18 @@ export function calculateRecipe(
     product: productFor(ingredient, controls, alternatives),
     quantity: ingredient.costQuantity * batches,
   }));
-  const productTotals = new Map<string, { owner: IngredientChoice; quantity: number }>();
-  for (const { ingredient, product, quantity } of selections) {
+  const productTotals = new Map<string, { owner: number; label: string; quantity: number }>();
+  selections.forEach(({ ingredient, product, quantity }, index) => {
     const total = productTotals.get(productKey(product));
     if (total) total.quantity += quantity;
-    else productTotals.set(productKey(product), { owner: ingredient, quantity });
-  }
+    else productTotals.set(productKey(product), { owner: index, label: ingredient.label, quantity });
+  });
 
-  const rows = selections.map(({ ingredient, product, quantity }): IngredientCalculation => {
+  const rows = selections.map(({ ingredient, product, quantity }, index): IngredientCalculation => {
     const scaledCost = usedCost(product, quantity);
     const total = productTotals.get(productKey(product));
     let basket: BasketCalculation | SharedBasket;
-    if (total && total.owner !== ingredient) basket = { sharedWith: total.owner.label };
+    if (total && total.owner !== index) basket = { sharedWith: total.label };
     else {
       basket = basketFor(product, total?.quantity ?? quantity);
       basketTotal += basket.cost;
