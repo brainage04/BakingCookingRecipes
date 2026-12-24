@@ -46,14 +46,11 @@
   color: var(--foreground0);
   text-decoration: none;
   box-shadow: var(--shadow-raised);
-  transition:
-    translate 160ms ease,
-    border-color 160ms ease;
+  transition: border-color 160ms ease;
 }
 
 .recipe-card:hover,
 .recipe-card:focus-visible {
-  translate: 0 -0.15rem;
   color: var(--foreground0);
   border-color: var(--accent-primary);
 }
@@ -122,6 +119,11 @@
 
 #calculator {
   container: calculator / inline-size;
+}
+
+/* Small enough for the longest result to stay on one line, so a new number moves nothing. */
+.calculator-grid .stat-card output {
+  font-size: 1.5rem;
 }
 
 .calculator-grid {
@@ -461,7 +463,9 @@ ol li + li {
 
 @media (width > 640px) {
   #calculator th:nth-child(5),
-  #ingredient-rows td[data-label='Used cost'] {
+  #ingredient-rows td[data-label='Used cost'],
+  #shopping-list th:nth-child(5),
+  #shopping-rows td[data-label='Basket cost'] {
     text-align: right;
     font-variant-numeric: tabular-nums;
   }
