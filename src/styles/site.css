@@ -186,13 +186,6 @@
       'macros-batch macros-serving'
       'used-cost basket';
   }
-
-  /* The max-width: 640px rule below sizes every stat output for one column. In two columns at 640 px and under it
-     wraps "Protein 49.8g", so the macros outputs take their own size back. */
-  .calculator-grid .stat-macros-batch output,
-  .calculator-grid .stat-macros-serving output {
-    font-size: var(--macros-output-size);
-  }
 }
 
 @container calculator (min-width: 47.7rem) {
@@ -381,8 +374,6 @@ select:focus-visible {
 
 .stat-macros-batch output,
 .stat-macros-serving output {
-  --macros-output-size: clamp(1.25rem, 2.6vw, 1.7rem);
-  font-size: var(--macros-output-size);
   line-height: 1.25;
   white-space: pre-line;
 }
