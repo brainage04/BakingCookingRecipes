@@ -123,7 +123,7 @@
 
 /* Small enough for the longest result to stay on one line, so a new number moves nothing. */
 .calculator-grid .stat-card output {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
 }
 
 .calculator-grid {
