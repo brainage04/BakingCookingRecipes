@@ -46,14 +46,11 @@
   color: var(--foreground0);
   text-decoration: none;
   box-shadow: var(--shadow-raised);
-  transition:
-    translate 160ms ease,
-    border-color 160ms ease;
+  transition: border-color 160ms ease;
 }
 
 .recipe-card:hover,
 .recipe-card:focus-visible {
-  translate: 0 -0.15rem;
   color: var(--foreground0);
   border-color: var(--accent-primary);
 }
@@ -124,6 +121,11 @@
   container: calculator / inline-size;
 }
 
+/* Small enough for the longest result to stay on one line, so a new number moves nothing. */
+.calculator-grid .stat-card output {
+  font-size: 1.25rem;
+}
+
 .calculator-grid {
   --calculator-card-min: 15rem;
   --calculator-gap: 1.35rem;
@@ -183,13 +185,6 @@
       'calories-batch calories-serving'
       'macros-batch macros-serving'
       'used-cost basket';
-  }
-
-  /* The max-width: 640px rule below sizes every stat output for one column. In two columns at 640 px and under it
-     wraps "Protein 49.8g", so the macros outputs take their own size back. */
-  .calculator-grid .stat-macros-batch output,
-  .calculator-grid .stat-macros-serving output {
-    font-size: var(--macros-output-size);
   }
 }
 
@@ -379,8 +374,6 @@ select:focus-visible {
 
 .stat-macros-batch output,
 .stat-macros-serving output {
-  --macros-output-size: clamp(1.25rem, 2.6vw, 1.7rem);
-  font-size: var(--macros-output-size);
   line-height: 1.25;
   white-space: pre-line;
 }
@@ -461,7 +454,9 @@ ol li + li {
 
 @media (width > 640px) {
   #calculator th:nth-child(5),
-  #ingredient-rows td[data-label='Used cost'] {
+  #ingredient-rows td[data-label='Used cost'],
+  #shopping-list th:nth-child(5),
+  #shopping-rows td[data-label='Basket cost'] {
     text-align: right;
     font-variant-numeric: tabular-nums;
   }
