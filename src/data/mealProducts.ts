@@ -570,3 +570,112 @@ export const babySpinach = product({
   source: priceTrackerSource,
   note: `Raw baby spinach has ${babySpinachFolateMcgPer100g}mcg of folate per 100g on the same page, so ${babySpinachGrams}g adds about ${babySpinachFolateMcg}mcg. Mature raw spinach has more, 194mcg per 100g (USDA FoodData Central 168462).`,
 });
+
+/**
+ * Products added on 2027-01-01. The live Woolworths site returned HTTP 503, so the panels and prices are from the
+ * Woolworths product pages as indexed by search on 1 January 2027. Check the shelf price when shopping.
+ */
+export const indexedPriceDate = '2027-01-01';
+
+const indexedSource =
+  'Woolworths product page for the panel, and the Woolworths price shown on the page indexed by search on 1 January 2027 (the live site returned HTTP 503). Check the shelf price when shopping.';
+
+export const gelatinPowder = product({
+  id: '402145',
+  slug: 'nutra-naturals-australian-gelatin-powder',
+  name: 'Nutra Naturals Australian Gelatin Powder 150g',
+  packageQuantity: 150,
+  packageUnit: 'g',
+  priceAud: 12.55,
+  unitPriceLabel: '$8.37 / 100g (special, was $17.95)',
+  kj: 1500,
+  protein: 88,
+  carbohydrates: 0,
+  fat: 0,
+  per: per100g,
+  source: indexedSource,
+  note: 'The panel serve is 10g (150kJ, 8.8g protein). 60g is one full batch of marshmallows (6 panel serves).',
+});
+
+export const allulose = product({
+  id: '6029854',
+  slug: 'saweet-pure-allulose-natural-sweetener',
+  name: 'Saweet Pure Allulose Natural Sweetener 200g',
+  packageQuantity: 200,
+  packageUnit: 'g',
+  priceAud: 7,
+  unitPriceLabel: '$3.50 / 100g (special, was $8.90)',
+  kj: 200,
+  protein: 0.1,
+  carbohydrates: 1,
+  fat: 0.1,
+  per: per100g,
+  source: indexedSource,
+  note: 'The panel lists allulose separately at 99.8g per 100g, so the 1.0g carbohydrate line does not include it. The Australian panel counts it as 200kJ (48 kcal) per 100g; the reel counts allulose as zero calories and 400g carbohydrate.',
+});
+
+export const highProteinGreekYoghurt = product({
+  id: '6035200',
+  slug: 'farmers-union-greek-style-high-protein-yoghurt-natural',
+  name: 'Farmers Union Greek Style High Protein Yoghurt Natural 900g',
+  packageQuantity: 900,
+  packageUnit: 'g',
+  priceAud: 7.95,
+  unitPriceLabel: '$0.88 / 100g',
+  kj: 232,
+  protein: 8.3,
+  carbohydrates: 4.9,
+  fat: 0.2,
+  per: per100g,
+  source: indexedSource,
+  note: 'The panel serve is 200g (464kJ, 16.6g protein).',
+});
+
+export const cauliflowerRice = product({
+  id: '802638',
+  slug: 'birds-eye-veggie-rice-cauliflower',
+  name: 'Birds Eye Frozen Veggie Rice Cauliflower 500g',
+  packageQuantity: 500,
+  packageUnit: 'g',
+  priceAud: 5.8,
+  unitPriceLabel: '$11.60 / 1kg',
+  kj: 135,
+  protein: 2.4,
+  carbohydrates: 3.5,
+  fat: 0.4,
+  per: per100g,
+  source: indexedSource,
+  note: 'The panel serve is 75g (101kJ, 1.8g protein). 500g replaces the batch of white rice.',
+});
+
+export const tableSalt = product({
+  id: '37687',
+  slug: 'essentials-table-salt',
+  name: 'Essentials Table Salt 1kg',
+  packageQuantity: 1000,
+  packageUnit: 'g',
+  priceAud: 2,
+  unitPriceLabel: '$0.02 / 10g',
+  kj: 0,
+  protein: 0,
+  carbohydrates: 0,
+  fat: 0,
+  per: per100g,
+  source: 'Woolworths product page and price already used by the cookie and brownie recipes (read 1 July 2026).',
+  note: 'Calories treated as zero.',
+});
+
+export const vanillaExtract: ProductChoice = {
+  id: '37419',
+  name: 'Queen Organic Vanilla Extract 50mL',
+  packageQuantity: 50,
+  packageUnit: 'ml',
+  priceAud: 4,
+  unitPriceLabel: '$0.80 / 10mL',
+  url: `${woolworths}/37419/queen-organic-vanilla-extract`,
+  source: 'Woolworths product page and price already used by the cookie and brownie recipes (read 1 July 2026).',
+  kcalPer100g: 288,
+  macrosPer100g: null,
+  nutritionNote:
+    '10mL is counted as 8.4g using USDA FoodData Central vanilla extract (FDC 173471: 4.2g per teaspoon, 288 kcal per 100g). Macros remain unavailable.',
+};

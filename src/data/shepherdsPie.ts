@@ -1,5 +1,9 @@
+import { NUTRITION_BASIS_GRAMS } from '../lib/constants';
 import { mealIngredient } from './mealIngredient';
 import {
+  babySpinach,
+  babySpinachFolateMcg,
+  babySpinachGrams,
   beefMinceExtraLean,
   beefMinceLean,
   brownOnions,
@@ -43,6 +47,19 @@ const broccoliGramsPerServe = 150;
 const broccoliGrams = broccoliGramsPerServe * servesPerBatch;
 const minceGrams = 500;
 
+/** Raw broccoli folate: 152mcg per 100g (Australian Food Composition Database, via totality360). */
+const broccoliFolateMcgPer100g = 152;
+/** Raw lower-fat beef mince B12: 3.0mcg per 100g (Australian Food Composition Database F000666). */
+const beefB12McgPer100g = 3;
+const broccoliFolateMcg = (broccoliGrams * broccoliFolateMcgPer100g) / NUTRITION_BASIS_GRAMS;
+const beefB12Mcg = (minceGrams * beefB12McgPer100g) / NUTRITION_BASIS_GRAMS;
+const broccoliFolatePerServeMcg = Math.round(broccoliFolateMcg / servesPerBatch);
+const spinachFolatePerServeMcg = Math.round(babySpinachFolateMcg / servesPerBatch);
+const B12_ROUNDING = 10;
+const beefB12PerServeMcg = Math.round((beefB12Mcg / servesPerBatch) * B12_ROUNDING) / B12_ROUNDING;
+const carrotMin = 0;
+const carrotMax = 4;
+
 export const options: readonly RecipeOption[] = [
   {
     kind: 'choice',
@@ -54,6 +71,24 @@ export const options: readonly RecipeOption[] = [
       { value: 'extra-lean', label: 'Extra lean (5% fat)' },
       { value: 'lean', label: 'Lean (10% fat)' },
     ],
+    hint: `Extra lean is lower in fat and slightly higher in protein. The ${minceGrams}g mince adds about ${beefB12Mcg}mcg B12 per batch (about ${beefB12PerServeMcg}mcg per serve), from AFCD beef mince, lower fat, raw at ${beefB12McgPer100g}mcg per 100g.`,
+  },
+  {
+    kind: 'amount',
+    key: 'carrotCount',
+    label: 'Carrots',
+    unit: '× 100g',
+    defaultValue: carrotCount,
+    min: carrotMin,
+    max: carrotMax,
+    hint: 'Continental uses 1 carrot (about 100g). Enter 2 for a sweeter, higher-fibre pie, or 0 to leave it out.',
+  },
+  {
+    kind: 'toggle',
+    key: 'spinach',
+    label: `Stir in ${babySpinachGrams}g baby spinach at the end`,
+    defaultValue: false,
+    hint: `About ${babySpinachFolateMcg}mcg folate per batch (about ${spinachFolatePerServeMcg}mcg per serve), plus iron and vitamin A. Broccoli adds about ${broccoliFolatePerServeMcg}mcg folate per serve. It wilts in about 1 minute.`,
   },
 ];
 
@@ -69,6 +104,7 @@ export const sourceIngredients = [
   '1 tbsp (20g) spread, optional (not counted in the totals)',
   'Grated cheddar for the top, optional (not counted in the totals)',
   `${broccoliGrams}g broccoli florets (${broccoliGramsPerServe}g per serve), steamed`,
+  `${babySpinachGrams}g baby spinach, optional, wilted in at the end`,
 ] as const;
 
 export const sourceInstructions = [
@@ -76,6 +112,7 @@ export const sourceInstructions = [
   'Peel and chop the sweet potato and boil until tender, then drain. Mash it with the milk, and the spread if using.',
   'Heat the oil in a medium saucepan or frying pan and brown the mince with the onion.',
   `Add the Recipe Base, ${waterMillilitres}mL water and the carrot. Stir, cover and simmer for 10 minutes or until the carrot is tender.`,
+  `Optional: stir in ${babySpinachGrams}g baby spinach and wilt for about 1 minute before spooning into the dish.`,
   'Spoon the mince into an ovenproof dish and top with the mash, and the cheese if using. Bake for 20 minutes or until golden brown.',
   `Steam the broccoli until bright green and just tender. Serve ${broccoliGramsPerServe}g with each portion.`,
 ] as const;
@@ -86,6 +123,8 @@ export const sourceNotes = [
   'The optional spread and grated cheddar are not in the calculator because their panels were not read.',
   "The Continental panel is from Open Food Facts, a volunteer-entered copy of the pack, because Woolworths' site was offline. The vegetable panels are Australian Food Composition Database values. Mince and vegetables are counted raw, sweet potato unpeeled, and the water and the cooking water count as zero.",
   `One onion is taken as ${onionGrams}g and one carrot as ${carrotGrams}g.`,
+  `The carrot amount is adjustable: 1 carrot (about ${carrotGrams}g) by default as Continental lists, 2 carrots for a sweeter, higher-fibre pie, or 0 to leave it out.`,
+  `Folate and B12: raw broccoli has ${broccoliFolateMcgPer100g}mcg folate per 100g (Australian Food Composition Database via totality360), so ${broccoliGrams}g adds about ${broccoliFolateMcg}mcg a batch (about ${broccoliFolatePerServeMcg}mcg a serve). The optional ${babySpinachGrams}g baby spinach adds about ${babySpinachFolateMcg}mcg a batch (about ${spinachFolatePerServeMcg}mcg a serve). Beef mince is a rich source of B12: AFCD beef mince, lower fat, raw has ${beefB12McgPer100g}mcg per 100g, so ${minceGrams}g adds about ${beefB12Mcg}mcg a batch (about ${beefB12PerServeMcg}mcg a serve).`,
   'The Woolworths site was offline from 8 December, so the base, onion, carrot, sweet potato and broccoli prices are the last ones pantrypartner.com.au recorded (2 December 2026). The mince, oil and milk keep the prices read from Woolworths on 24 November. The Continental base is $1.80. Check the shelf price when shopping.',
 ] as const;
 
@@ -124,8 +163,9 @@ export const ingredients: IngredientChoice[] = [
     key: 'carrot',
     label: 'Carrot',
     sourceAmount: `${carrotCount} carrot (about ${carrotGrams}g)`,
-    quantity: carrotCount * carrotGrams,
+    quantity: carrotGrams,
     product: carrots,
+    perUnitOf: 'carrotCount',
   }),
   mealIngredient({
     key: 'oil',
@@ -154,5 +194,13 @@ export const ingredients: IngredientChoice[] = [
     sourceAmount: `${broccoliGrams}g (${broccoliGramsPerServe}g per serve)`,
     quantity: broccoliGrams,
     product: freshBroccoli,
+  }),
+  mealIngredient({
+    key: 'spinach',
+    label: 'Baby spinach',
+    sourceAmount: `${babySpinachGrams}g`,
+    quantity: babySpinachGrams,
+    product: babySpinach,
+    when: { option: 'spinach', equals: true },
   }),
 ];
