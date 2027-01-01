@@ -4,6 +4,7 @@ import * as butterChickenData from './butterChicken';
 import * as cookieData from './cookies';
 import * as icedCoffeeData from './icedCoffee';
 import * as proteinIceCreamData from './proteinIceCream';
+import * as proteinMarshmallowsData from './proteinMarshmallows';
 import * as shepherdsPieData from './shepherdsPie';
 import type { IngredientChoice, RecipeOption } from './types';
 
@@ -80,10 +81,12 @@ export const recipes: readonly RecipePageData[] = [
     navTitle: 'Cookies',
     cardTitle: 'Chocolate Chip Cookies',
     pageTitle: 'Cookies',
-    description: 'Chocolate chip cookie batch scaler, Woolworths cost calculator, substitutions, and bake notes.',
+    description:
+      'Chocolate chip cookie batch scaler, Woolworths cost calculator, protein-boost and lower-butter options, substitutions, and bake notes.',
     meta: cookieData.recipeMeta,
     sourceIngredients: cookieData.sourceIngredients,
     sourceInstructions: cookieData.sourceInstructions,
+    notes: cookieData.sourceNotes,
     ingredients: cookieData.ingredients,
     servingsPerBatch: cookieData.recipeMeta.cookiesPerBatch,
     servingSingular: 'cookie',
@@ -92,6 +95,7 @@ export const recipes: readonly RecipePageData[] = [
     massDescription: `Dough estimate only. The cookie count is fixed at ${cookieData.recipeMeta.cookiesPerBatch} per batch.`,
     unavailableNutritionNote: 'Vanilla calories use a USDA estimate. Vanilla macros are unavailable.',
     alternativeControls: standardAlternativeControls,
+    options: cookieData.options,
   },
   {
     slug: 'brownies',
@@ -100,10 +104,11 @@ export const recipes: readonly RecipePageData[] = [
     cardTitle: 'Brownies',
     pageTitle: 'Brownies',
     description:
-      'Gordon Ramsay Restaurants brownie recipe scaler with Woolworths cost calculator, substitutions, and bake notes.',
+      'Gordon Ramsay Restaurants brownie recipe scaler with Woolworths cost calculator, protein-boost and lower-butter options, substitutions, and bake notes.',
     meta: brownieData.recipeMeta,
     sourceIngredients: brownieData.sourceIngredients,
     sourceInstructions: brownieData.sourceInstructions,
+    notes: brownieData.sourceNotes,
     ingredients: brownieData.ingredients,
     servingsPerBatch: brownieData.recipeMeta.servingsPerBatch,
     servingSingular: 'brownie',
@@ -113,6 +118,32 @@ export const recipes: readonly RecipePageData[] = [
     unavailableNutritionNote:
       'Vanilla calories use a USDA estimate. Vanilla macros are unavailable. Optional chocolate chunks are included.',
     alternativeControls: standardAlternativeControls,
+    options: brownieData.options,
+  },
+  {
+    slug: 'protein-marshmallows',
+    group: 'baking',
+    navTitle: 'Protein marshmallows',
+    cardTitle: 'Protein Marshmallows',
+    pageTitle: 'Protein Marshmallows',
+    description:
+      'Sugar-free protein marshmallows from @squenchlift with allulose, gelatin, an optional whey or casein whip-in, live nutrition, Woolworths costs and batch scaling.',
+    meta: proteinMarshmallowsData.recipeMeta,
+    sources: proteinMarshmallowsData.sources,
+    sourceIngredients: proteinMarshmallowsData.sourceIngredients,
+    sourceInstructions: proteinMarshmallowsData.sourceInstructions,
+    notes: proteinMarshmallowsData.sourceNotes,
+    ingredients: proteinMarshmallowsData.ingredients,
+    servingsPerBatch: proteinMarshmallowsData.servesPerBatch,
+    servingSingular: 'marshmallow',
+    servingPlural: 'marshmallows',
+    massLabel: 'Ingredient weight',
+    massDescription:
+      'Weight is the gelatin, allulose, salt, vanilla, xanthan and any protein powder. The 500mL water counts as zero and is not in the mass.',
+    unavailableNutritionNote:
+      'Water counts as zero. Vanilla calories use a USDA estimate and vanilla macros are unavailable.',
+    alternativeControls: [],
+    options: proteinMarshmallowsData.options,
   },
   {
     slug: 'protein-ice-cream',
@@ -166,7 +197,7 @@ export const recipes: readonly RecipePageData[] = [
     cardTitle: 'Butter Chicken and Rice',
     pageTitle: 'Butter Chicken',
     description:
-      'Meal-prep butter chicken and rice made with The Spice Tailor kits from Woolworths, with kit and chicken options, live nutrition per container and costs.',
+      'Meal-prep butter chicken and rice made with The Spice Tailor kits from Woolworths, with kit, chicken, rice, cauliflower-rice and spinach options, live nutrition per container and costs.',
     meta: butterChickenData.recipeMeta,
     sourceIngredients: butterChickenData.sourceIngredients,
     sourceInstructions: butterChickenData.sourceInstructions,
@@ -177,7 +208,7 @@ export const recipes: readonly RecipePageData[] = [
     servingPlural: 'containers',
     massLabel: 'Raw weight',
     massDescription:
-      'One batch is the whole pan split into 5 equal containers: one plate and 4 for meal prep. Weight is raw chicken, uncooked rice, the kits and any baby spinach added.',
+      'One batch is the whole pan split into 5 equal containers: one plate and 4 for meal prep. Weight is raw chicken, uncooked rice or cauliflower rice, the kits and any baby spinach added.',
     unavailableNutritionNote: 'Chicken is counted raw and rice uncooked.',
     alternativeControls: [],
     options: butterChickenData.options,
@@ -211,7 +242,7 @@ export const recipes: readonly RecipePageData[] = [
     cardTitle: "Shepherd's Pie",
     pageTitle: "Shepherd's Pie",
     description:
-      "Shepherd's pie from a Continental Recipe Base with 500g of lean beef mince, sweet potato mash and steamed broccoli, with live nutrition and Woolworths costs.",
+      "Shepherd's pie from a Continental Recipe Base with 500g of lean beef mince, sweet potato mash and steamed broccoli, with adjustable carrot, a baby spinach option, B12 and folate notes, live nutrition and Woolworths costs.",
     meta: shepherdsPieData.recipeMeta,
     sources: shepherdsPieData.sources,
     sourceIngredients: shepherdsPieData.sourceIngredients,

@@ -160,6 +160,21 @@
     'basket';
 }
 
+.calculator-grid--both {
+  grid-template-areas:
+    'batch'
+    'toggles'
+    'options'
+    'cookies'
+    'dough'
+    'calories-batch'
+    'calories-serving'
+    'macros-batch'
+    'macros-serving'
+    'used-cost'
+    'basket';
+}
+
 /*
  * A container condition cannot read var(), so each threshold is typed out: N columns need
  * N * --calculator-card-min plus (N - 1) * --calculator-gap, the widest the gap gets (2 * 15 + 1.35, 3 * 15 + 2 * 1.35,
@@ -186,6 +201,17 @@
       'macros-batch macros-serving'
       'used-cost basket';
   }
+
+  .calculator-grid--both {
+    grid-template-areas:
+      'batch batch'
+      'toggles toggles'
+      'options options'
+      'cookies dough'
+      'calories-batch calories-serving'
+      'macros-batch macros-serving'
+      'used-cost basket';
+  }
 }
 
 @container calculator (min-width: 47.7rem) {
@@ -206,6 +232,16 @@
       'dough calories-serving macros-serving'
       'used-cost basket basket';
   }
+
+  .calculator-grid--both {
+    grid-template-areas:
+      'batch batch batch'
+      'toggles toggles toggles'
+      'options options options'
+      'cookies calories-batch macros-batch'
+      'dough calories-serving macros-serving'
+      'used-cost basket basket';
+  }
 }
 
 @container calculator (min-width: 64.05rem) {
@@ -221,6 +257,15 @@
   .calculator-grid--options {
     grid-template-areas:
       'batch options options options'
+      'cookies calories-batch macros-batch used-cost'
+      'dough calories-serving macros-serving basket';
+  }
+
+  .calculator-grid--both {
+    grid-template-areas:
+      'batch batch batch batch'
+      'toggles toggles toggles toggles'
+      'options options options options'
       'cookies calories-batch macros-batch used-cost'
       'dough calories-serving macros-serving basket';
   }
@@ -465,6 +510,13 @@ ol li + li {
 @media (max-width: 640px) {
   .recipe-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* At 320px (a 1280px window at 400% zoom) the longest card title needs this extra room to stay on one line. */
+@media (max-width: 360px) {
+  .recipe-card {
+    padding: 0.65rem;
   }
 }
 

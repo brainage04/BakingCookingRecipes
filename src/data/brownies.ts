@@ -10,7 +10,8 @@ import {
   STEVIA_SWEETENER_KJ_PER_100G,
   WHITE_SUGAR_KJ_PER_100G,
 } from './energy';
-import type { IngredientChoice } from './types';
+import { custardCasein, highProteinGreekYoghurt, indexedPriceDate } from './mealProducts';
+import type { IngredientChoice, ProductChoice, RecipeOption } from './types';
 
 export const recipeMeta = {
   title: "World's Best Brownies",
@@ -23,7 +24,7 @@ export const recipeMeta = {
   servingsPerBatch: 16,
   panSize: '30 x 23cm cake tin',
   localStore: 'Selected Woolworths store',
-  priceDate: '2026-07-01',
+  priceDate: indexedPriceDate,
 } as const;
 
 export const sourceIngredients = [
@@ -55,42 +56,113 @@ const woolworthsSearchSource =
 const woolworthsProductSource =
   'Woolworths product page for identity/nutrition plus Woolworths search result for current price.';
 
+const FLOUR_GRAMS = 115;
+const BUTTER_GRAMS = 200;
+const HALF_BUTTER_GRAMS = BUTTER_GRAMS / 2;
+const CASEIN_REPLACE_GRAMS = 40;
+const REDUCED_FLOUR_GRAMS = FLOUR_GRAMS - CASEIN_REPLACE_GRAMS;
+
+export const sourceNotes = [
+  'Prices for the original ingredients were read on 1 July 2026. The Greek yoghurt option uses a Woolworths price observed on 1 January 2027; the casein uses the price already in the meal product list (read 24 November 2026).',
+  'Replacing half the butter with high-protein Greek yoghurt cuts fat and calories and adds protein; expect a softer, fudgier brownie. Cool completely before cutting.',
+  'Replacing 40g of flour with casein adds protein and a little chew; do not swap more than 40g or the brownies can turn dry.',
+] as const;
+
+export const options: readonly RecipeOption[] = [
+  {
+    kind: 'toggle',
+    key: 'lowerButter',
+    label: `Replace half the butter (${HALF_BUTTER_GRAMS}g) with Greek yoghurt`,
+    defaultValue: false,
+    hint: 'With the default sugar and flour swaps on, this cuts about 43 kcal and adds 0.5g protein per brownie. Expect a softer, fudgier brownie.',
+  },
+  {
+    kind: 'toggle',
+    key: 'proteinBoost',
+    label: `Replace ${CASEIN_REPLACE_GRAMS}g plain flour with casein`,
+    defaultValue: false,
+    hint: `Replaces ${CASEIN_REPLACE_GRAMS}g (2 scoops) flour with Muscle Nation Custard Casein. Adds about 0.9g protein per brownie, or about 5.9g protein and 208 kcal with the butter swap too.`,
+  },
+];
+
+const flourProducts: IngredientChoice['products'] = {
+  default: {
+    id: '33282',
+    name: 'Essentials Plain Flour 1kg',
+    packageQuantity: 1000,
+    packageUnit: 'g',
+    priceAud: 1.3,
+    unitPriceLabel: '$1.30 / 1kg',
+    url: 'https://www.woolworths.com.au/shop/productdetails/33282/essentials-plain-flour',
+    source: woolworthsProductSource,
+    kcalPer100g: kcalFromKj(PLAIN_FLOUR_KJ_PER_100G),
+    macrosPer100g: { protein: 10.9, carbohydrates: 73.6, fat: 1.4 },
+  },
+  proteinFlour: {
+    id: '142314',
+    name: 'Vetta Smart Protein Plain Flour 1kg',
+    packageQuantity: 1000,
+    packageUnit: 'g',
+    priceAud: 4.5,
+    unitPriceLabel: '$4.50 / 1kg',
+    url: 'https://www.woolworths.com.au/shop/productdetails/142314/vetta-smart-protein-plain-flour',
+    source: woolworthsProductSource,
+    kcalPer100g: kcalFromKj(PROTEIN_FLOUR_KJ_PER_100G),
+    macrosPer100g: { protein: 22.4, carbohydrates: 55.8, fat: 1.8 },
+  },
+};
+
+const butterProduct: ProductChoice = {
+  id: '450346',
+  name: 'Essentials Unsalted Butter 500g',
+  packageQuantity: 500,
+  packageUnit: 'g',
+  priceAud: 7,
+  unitPriceLabel: '$1.40 / 100g',
+  url: 'https://www.woolworths.com.au/shop/search/products?searchTerm=unsalted%20butter',
+  source: woolworthsSearchSource,
+  kcalPer100g: kcalFromKj(BUTTER_KJ_PER_100G),
+  macrosPer100g: { protein: 0.6, carbohydrates: 0.6, fat: 82.9 },
+  nutritionNote:
+    'Nutrition uses Essentials Unsalted Butter 250g label because the 500g search result page did not expose nutrition.',
+};
+
 export const ingredients: IngredientChoice[] = [
   {
     key: 'flour',
     label: 'Plain flour',
     sourceAmount: '115g',
-    metricQuantity: 115,
+    metricQuantity: FLOUR_GRAMS,
     metricUnit: 'g',
-    costQuantity: 115,
+    costQuantity: FLOUR_GRAMS,
     costUnit: 'g',
-    batchGrams: 115,
-    products: {
-      default: {
-        id: '33282',
-        name: 'Essentials Plain Flour 1kg',
-        packageQuantity: 1000,
-        packageUnit: 'g',
-        priceAud: 1.3,
-        unitPriceLabel: '$1.30 / 1kg',
-        url: 'https://www.woolworths.com.au/shop/productdetails/33282/essentials-plain-flour',
-        source: woolworthsProductSource,
-        kcalPer100g: kcalFromKj(PLAIN_FLOUR_KJ_PER_100G),
-        macrosPer100g: { protein: 10.9, carbohydrates: 73.6, fat: 1.4 },
-      },
-      proteinFlour: {
-        id: '142314',
-        name: 'Vetta Smart Protein Plain Flour 1kg',
-        packageQuantity: 1000,
-        packageUnit: 'g',
-        priceAud: 4.5,
-        unitPriceLabel: '$4.50 / 1kg',
-        url: 'https://www.woolworths.com.au/shop/productdetails/142314/vetta-smart-protein-plain-flour',
-        source: woolworthsProductSource,
-        kcalPer100g: kcalFromKj(PROTEIN_FLOUR_KJ_PER_100G),
-        macrosPer100g: { protein: 22.4, carbohydrates: 55.8, fat: 1.8 },
-      },
-    },
+    batchGrams: FLOUR_GRAMS,
+    products: flourProducts,
+    when: { option: 'proteinBoost', equals: false },
+  },
+  {
+    key: 'flour-reduced',
+    label: 'Plain flour (reduced for casein)',
+    sourceAmount: `${REDUCED_FLOUR_GRAMS}g`,
+    metricQuantity: REDUCED_FLOUR_GRAMS,
+    metricUnit: 'g',
+    costQuantity: REDUCED_FLOUR_GRAMS,
+    costUnit: 'g',
+    batchGrams: REDUCED_FLOUR_GRAMS,
+    products: flourProducts,
+    when: { option: 'proteinBoost', equals: true },
+  },
+  {
+    key: 'casein',
+    label: 'Muscle Nation Custard Casein',
+    sourceAmount: `${CASEIN_REPLACE_GRAMS}g (2 scoops)`,
+    metricQuantity: CASEIN_REPLACE_GRAMS,
+    metricUnit: 'g',
+    costQuantity: CASEIN_REPLACE_GRAMS,
+    costUnit: 'g',
+    batchGrams: CASEIN_REPLACE_GRAMS,
+    products: { default: custardCasein },
+    when: { option: 'proteinBoost', equals: true },
   },
   {
     key: 'salt',
@@ -121,27 +193,37 @@ export const ingredients: IngredientChoice[] = [
     key: 'butter',
     label: 'Butter',
     sourceAmount: '200g, plus extra for greasing',
-    metricQuantity: 200,
+    metricQuantity: BUTTER_GRAMS,
     metricUnit: 'g',
-    costQuantity: 200,
+    costQuantity: BUTTER_GRAMS,
     costUnit: 'g',
-    batchGrams: 200,
-    products: {
-      default: {
-        id: '450346',
-        name: 'Essentials Unsalted Butter 500g',
-        packageQuantity: 500,
-        packageUnit: 'g',
-        priceAud: 7,
-        unitPriceLabel: '$1.40 / 100g',
-        url: 'https://www.woolworths.com.au/shop/search/products?searchTerm=unsalted%20butter',
-        source: woolworthsSearchSource,
-        kcalPer100g: kcalFromKj(BUTTER_KJ_PER_100G),
-        macrosPer100g: { protein: 0.6, carbohydrates: 0.6, fat: 82.9 },
-        nutritionNote:
-          'Nutrition uses Essentials Unsalted Butter 250g label because the 500g search result page did not expose nutrition.',
-      },
-    },
+    batchGrams: BUTTER_GRAMS,
+    products: { default: butterProduct },
+    when: { option: 'lowerButter', equals: false },
+  },
+  {
+    key: 'butter-light',
+    label: 'Butter (half)',
+    sourceAmount: `${HALF_BUTTER_GRAMS}g, plus extra for greasing`,
+    metricQuantity: HALF_BUTTER_GRAMS,
+    metricUnit: 'g',
+    costQuantity: HALF_BUTTER_GRAMS,
+    costUnit: 'g',
+    batchGrams: HALF_BUTTER_GRAMS,
+    products: { default: butterProduct },
+    when: { option: 'lowerButter', equals: true },
+  },
+  {
+    key: 'greek-yoghurt',
+    label: 'High-protein Greek yoghurt',
+    sourceAmount: `${HALF_BUTTER_GRAMS}g`,
+    metricQuantity: HALF_BUTTER_GRAMS,
+    metricUnit: 'g',
+    costQuantity: HALF_BUTTER_GRAMS,
+    costUnit: 'g',
+    batchGrams: HALF_BUTTER_GRAMS,
+    products: { default: highProteinGreekYoghurt },
+    when: { option: 'lowerButter', equals: true },
   },
   {
     key: 'brown-sugar',
