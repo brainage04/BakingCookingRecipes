@@ -27,6 +27,13 @@ const WHOLE_GRAMS_DIGITS = 0;
 const servingPluralTitle = `${recipe.servingPlural.charAt(FIRST_INDEX).toUpperCase()}${recipe.servingPlural.slice(SECOND_INDEX)}`;
 
 const options = recipe.options ?? [];
+const hasOptions = options.length > NO_ITEMS;
+const hasAlternatives = recipe.alternativeControls.length > NO_ITEMS;
+const calculatorGridClass = hasOptions
+  ? hasAlternatives
+    ? 'calculator-grid--both'
+    : 'calculator-grid--options'
+  : undefined;
 const estimatedMassGrams = batchMassGrams(resolveIngredients(recipe.ingredients, options));
 const sources = recipe.sources ?? [{ name: recipe.meta.sourceName, url: recipe.meta.sourceUrl }];
 ---
@@ -45,7 +52,7 @@ const sources = recipe.sources ?? [{ name: recipe.meta.sourceName, url: recipe.m
     </p>
     <TerminalPanel title="Calculator" class="stack" id="calculator">
       <p id="calculator-summary" class="sr-only" role="status"></p>
-      <div class:list={['calculator-grid', options.length > NO_ITEMS && 'calculator-grid--options']}>
+      <div class:list={['calculator-grid', calculatorGridClass]}>
         <div class="control-card batch-card">
           <label class="field" for="batch-input">
             <span>Batches</span>
@@ -53,7 +60,7 @@ const sources = recipe.sources ?? [{ name: recipe.meta.sourceName, url: recipe.m
           </label>
         </div>
 
-        {recipe.alternativeControls.length > NO_ITEMS && (
+        {hasAlternatives && (
           <div class="control-card toggle-list" role="group" aria-label="Ingredient alternatives">
             {recipe.alternativeControls.map((control) => (
               <label>
@@ -68,7 +75,7 @@ const sources = recipe.sources ?? [{ name: recipe.meta.sourceName, url: recipe.m
             ))}
           </div>
         )}
-        {options.length > NO_ITEMS && (
+        {hasOptions && (
           <div class="control-card option-list" role="group" aria-label="Recipe options" data-recipe-options>
             <OptionControls options={options} prefix="option" />
           </div>
@@ -114,7 +121,7 @@ const sources = recipe.sources ?? [{ name: recipe.meta.sourceName, url: recipe.m
 
       <PriceNote priceDates={[recipe.meta.priceDate]} />
 
-      <div class="table-wrap table-wrap--stack" role="region" aria-label="Scaled ingredient costs" tabindex="0">
+      <div class="table-wrap table-wrap--stack" role="region" aria-label="Scaled ingredient costs">
         <table>
           <thead>
             <tr>
