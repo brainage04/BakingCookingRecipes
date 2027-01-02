@@ -1,4 +1,3 @@
-import type { AlternativeControl } from '../data/recipes';
 import type { OptionState } from '../data/types';
 import {
   calculateShoppingList,
@@ -14,7 +13,6 @@ import { appendCell, productSummary } from './tableCells';
 
 interface ShoppingData {
   recipes: readonly ShoppingRecipe[];
-  alternativeControls: readonly AlternativeControl[];
 }
 
 const dataElement = document.getElementById('shopping-data');
@@ -22,10 +20,8 @@ if (!dataElement?.textContent) throw new Error('Missing shopping list data.');
 const data = JSON.parse(dataElement.textContent) as ShoppingData;
 
 const batchesBySlug: Record<string, number> = {};
-for (const recipe of data.recipes) batchesBySlug[recipe.slug] = 1;
 const optionStates: Record<string, OptionState> = {};
 const alternatives: Record<string, boolean> = {};
-for (const control of data.alternativeControls) alternatives[control.key] = control.defaultChecked;
 
 function getElement<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
@@ -62,6 +58,14 @@ function announce(calculation: ShoppingCalculation): void {
 }
 
 function render(): ShoppingCalculation {
+  for (const input of elements.batchInputs) {
+    const slug = input.dataset.recipeBatches;
+    if (slug) batchesBySlug[slug] = normalizeBatchInput(input.value);
+  }
+  for (const toggle of elements.alternativeToggles) {
+    const key = toggle.dataset.alternativeKey;
+    if (key) alternatives[key] = toggle.checked;
+  }
   const calculation = calculateShoppingList(data.recipes, batchesBySlug, alternatives, optionStates);
   elements.shoppingRows.replaceChildren();
 
@@ -89,21 +93,8 @@ function render(): ShoppingCalculation {
   return calculation;
 }
 
-for (const input of elements.batchInputs) {
-  input.addEventListener('input', () => {
-    const slug = input.dataset.recipeBatches;
-    if (slug) batchesBySlug[slug] = normalizeBatchInput(input.value);
-    announce(render());
-  });
-}
-
-for (const toggle of elements.alternativeToggles) {
-  toggle.addEventListener('change', () => {
-    const key = toggle.dataset.alternativeKey;
-    if (key) alternatives[key] = toggle.checked;
-    announce(render());
-  });
-}
+for (const input of elements.batchInputs) input.addEventListener('input', () => announce(render()));
+for (const toggle of elements.alternativeToggles) toggle.addEventListener('change', () => announce(render()));
 
 for (const recipe of data.recipes) {
   const options = recipe.options ?? [];

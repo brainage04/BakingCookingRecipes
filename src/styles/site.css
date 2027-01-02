@@ -431,6 +431,12 @@ select:focus-visible {
   grid-area: basket;
 }
 
+/* Product links carry an absolutely positioned "opens in new tab" cue; anchoring it to the scroll
+   container keeps the cue from widening the page when a table scrolls sideways. */
+.table-wrap {
+  position: relative;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;

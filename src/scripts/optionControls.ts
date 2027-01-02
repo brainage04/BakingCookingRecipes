@@ -1,6 +1,5 @@
 import type { OptionState, OptionValue, RecipeOption } from '../data/types';
-import { optionDefaults } from '../lib/calculations';
-import { NO_AMOUNT } from '../lib/constants';
+import { normalizeBatchInput, optionDefaults } from '../lib/calculations';
 
 function readValue(input: HTMLInputElement | HTMLSelectElement): OptionValue | undefined {
   const kind = input.dataset.optionKind;
@@ -9,9 +8,10 @@ function readValue(input: HTMLInputElement | HTMLSelectElement): OptionValue | u
     if (input instanceof HTMLInputElement && input.type === 'radio' && !input.checked) return undefined;
     return input.value;
   }
-  if (kind === 'amount') {
-    const amount = Number.parseFloat(input.value);
-    return Number.isFinite(amount) && amount > NO_AMOUNT ? amount : NO_AMOUNT;
+  if (kind === 'amount' && input instanceof HTMLInputElement) {
+    if (input.validity.rangeOverflow) return Number(input.max);
+    if (input.validity.rangeUnderflow) return Number(input.min);
+    return normalizeBatchInput(input.value);
   }
   return undefined;
 }
@@ -37,6 +37,12 @@ export function bindOptionControls(
       if (key && value !== undefined) state[key] = value;
       onChange();
     };
+    if (control.dataset.optionKind === 'amount') {
+      control.addEventListener('change', () => {
+        const amount = readValue(control);
+        if (typeof amount === 'number' && amount !== Number(control.value)) control.value = String(amount);
+      });
+    }
     control.addEventListener(control.dataset.optionKind === 'amount' ? 'input' : 'change', handler);
   }
   return state;

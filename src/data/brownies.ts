@@ -81,7 +81,7 @@ export const options: readonly RecipeOption[] = [
     key: 'proteinBoost',
     label: `Replace ${CASEIN_REPLACE_GRAMS}g plain flour with casein`,
     defaultValue: false,
-    hint: `Replaces ${CASEIN_REPLACE_GRAMS}g (2 scoops) flour with Muscle Nation Custard Casein. Adds about 0.9g protein per brownie, or about 5.9g protein and 208 kcal with the butter swap too.`,
+    hint: `Replaces ${CASEIN_REPLACE_GRAMS}g (2 scoops) flour with Muscle Nation Custard Casein. Adds about 1.0g protein per brownie, or about 5.9g protein and 208 kcal with the butter swap too.`,
   },
 ];
 

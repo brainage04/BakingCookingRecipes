@@ -83,6 +83,18 @@ describe('recipe calculations', () => {
     expect(normalizeBatchInput('1.5')).toBe(1.5);
     expect(normalizeBatchInput('-2')).toBe(0);
     expect(normalizeBatchInput('not a number')).toBe(0);
+    expect(normalizeBatchInput('1.5 batches')).toBe(0);
+    expect(normalizeBatchInput('0x20')).toBe(0);
+    expect(normalizeBatchInput('1e308')).toBe(0);
+    expect(normalizeBatchInput('.25')).toBe(0.25);
+    expect(normalizeBatchInput('1e-2')).toBe(0.01);
+  });
+
+  it('never reports a positive small ingredient as zero grams or zero packs', () => {
+    expect(formatQuantity(0.025, 'g')).toBe('<0.1g');
+    expect(formatQuantity(0.025, 'ml')).toBe('<0.1ml');
+    expect(basketFor(standardProduct, 1e-9)).toEqual({ packageCount: 1, cost: 2 });
+    expect(basketFor(standardProduct, 0)).toEqual({ packageCount: 0, cost: 0 });
   });
 
   it('uses selected alternatives for quantities, nutrition, and both cost models', () => {

@@ -91,6 +91,7 @@ export const options: readonly RecipeOption[] = [
         value: 'cauliflower',
         label: `Cauliflower rice: ${cauliflowerRiceGrams}g frozen cauliflower rice, no white rice`,
       },
+      { value: 'none', label: 'No rice' },
     ],
     hint: `Halving the white rice cuts about 153 kcal per container. Swapping it for cauliflower rice cuts about 273 kcal per container, and the pack is about $5.80.`,
   },
