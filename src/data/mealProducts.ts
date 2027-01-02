@@ -76,8 +76,8 @@ export const stevia = product({
   unitPriceLabel: '$1.80 / 100g',
   kj: STEVIA_SWEETENER_KJ_PER_100G,
   protein: 0,
-  carbohydrates: 0,
-  fat: 0.2,
+  carbohydrates: 5.9,
+  fat: 0,
   per: per100g,
   note: 'The panel serve is 4g, taken as 1 teaspoon.',
 });

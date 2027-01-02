@@ -79,12 +79,14 @@ export interface ShoppingCalculation {
 const quantityNumber = new Intl.NumberFormat('en-AU', { maximumFractionDigits: 1 });
 
 export function normalizeBatchInput(value: string): number {
-  const batches = Number.parseFloat(value);
-  return Number.isFinite(batches) && batches >= NO_AMOUNT ? batches : NO_AMOUNT;
+  if (!/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value.trim())) return NO_AMOUNT;
+  const batches = Number(value);
+  return batches <= Number.MAX_SAFE_INTEGER ? batches : NO_AMOUNT;
 }
 
 export function formatQuantity(value: number, unit: MetricUnit): string {
-  const formatted = Number.isInteger(value) ? String(value) : quantityNumber.format(value);
+  const rounded = Number.isInteger(value) ? String(value) : quantityNumber.format(value);
+  const formatted = value > NO_AMOUNT && rounded === '0' ? '<0.1' : rounded;
   if (unit === 'g' || unit === 'ml') return `${formatted}${unit}`;
   return `${formatted} ${formatted === String(SINGULAR_COUNT) ? unit : `${unit}s`}`;
 }
@@ -104,13 +106,20 @@ export function resolveIngredients(
 ): IngredientChoice[] {
   const resolved: IngredientChoice[] = [];
   for (const ingredient of ingredients) {
-    if (ingredient.when && state[ingredient.when.option] !== ingredient.when.equals) continue;
+    if (ingredient.when) {
+      const { option, equals } = ingredient.when;
+      const selected = state[option] ?? options?.find((item) => item.key === option)?.defaultValue;
+      if (selected !== equals) continue;
+    }
     if (!ingredient.perUnitOf) {
       resolved.push(ingredient);
       continue;
     }
-    const amount = Number(state[ingredient.perUnitOf]);
-    const factor = Number.isFinite(amount) && amount > NO_AMOUNT ? amount : NO_AMOUNT;
+    const option = options?.find((item) => item.key === ingredient.perUnitOf);
+    const amount = Number(state[ingredient.perUnitOf] ?? option?.defaultValue);
+    const min = option?.kind === 'amount' ? option.min : NO_AMOUNT;
+    const max = option?.kind === 'amount' ? option.max : undefined;
+    const factor = Number.isFinite(amount) ? Math.min(max ?? Number.MAX_SAFE_INTEGER, Math.max(min, amount)) : min;
     if (factor === NO_AMOUNT) continue;
     resolved.push({
       ...ingredient,
@@ -150,7 +159,8 @@ export function usedCost(product: ProductChoice, quantity: number): number {
  */
 export function basketFor(product: ProductChoice, quantity: number): BasketCalculation {
   const packs = Math.round((quantity / product.packageQuantity) * PACK_RATIO_PRECISION) / PACK_RATIO_PRECISION;
-  const packageCount = Math.ceil(packs);
+  // Rounding should smooth the edge of a whole pack, never erase a positive purchase.
+  const packageCount = quantity > NO_AMOUNT ? Math.max(WHOLE_BATCH, Math.ceil(packs)) : NO_AMOUNT;
   return { packageCount, cost: packageCount * product.priceAud };
 }
 

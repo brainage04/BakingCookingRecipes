@@ -28,8 +28,6 @@ const data = JSON.parse(dataElement.textContent) as CalculatorData;
 const optionRoot = document.querySelector('[data-recipe-options]');
 const optionState = optionRoot ? bindOptionControls(optionRoot, data.options, () => announce(render())) : {};
 const alternatives: Record<string, boolean> = {};
-for (const control of data.alternativeControls) alternatives[control.key] = control.defaultChecked;
-let batches = 1;
 
 function getElement<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
@@ -84,17 +82,23 @@ function basketText({ basket, product }: IngredientCalculation): string {
 }
 
 function announce(calculation: RecipeCalculation): void {
-  const servings = `${number.format(calculation.servings)} ${calculation.servings === SINGULAR_COUNT ? data.servingSingular : data.servingPlural}`;
-  elements.summary.textContent = `${number.format(batches)} ${batches === SINGULAR_COUNT ? 'batch' : 'batches'}: ${servings}, ${number.format(calculation.caloriesPerServing)} kcal per ${data.servingSingular}, basket estimate ${currency.format(calculation.basketTotal)}.`;
+  const count = number.format(calculation.servings);
+  const batches = number.format(normalizeBatchInput(elements.batchInput.value));
+  const servings = `${count} ${count === String(SINGULAR_COUNT) ? data.servingSingular : data.servingPlural}`;
+  elements.summary.textContent = `${batches} ${batches === String(SINGULAR_COUNT) ? 'batch' : 'batches'}: ${servings}, ${number.format(calculation.caloriesPerServing)} kcal per ${data.servingSingular}, basket estimate ${currency.format(calculation.basketTotal)}.`;
 }
 
 function render(): RecipeCalculation {
+  for (const toggle of elements.alternativeToggles) {
+    const key = toggle.dataset.alternativeKey;
+    if (key) alternatives[key] = toggle.checked;
+  }
   const ingredients = resolveIngredients(data.ingredients, data.options, optionState);
   const calculation = calculateRecipe(
     ingredients,
     data.alternativeControls,
     alternatives,
-    batches,
+    normalizeBatchInput(elements.batchInput.value),
     data.servingsPerBatch,
   );
   elements.ingredientRows.replaceChildren();
@@ -121,17 +125,7 @@ function render(): RecipeCalculation {
   return calculation;
 }
 
-elements.batchInput.addEventListener('input', () => {
-  batches = normalizeBatchInput(elements.batchInput.value);
-  announce(render());
-});
-
-for (const toggle of elements.alternativeToggles) {
-  toggle.addEventListener('change', () => {
-    const key = toggle.dataset.alternativeKey;
-    if (key) alternatives[key] = toggle.checked;
-    announce(render());
-  });
-}
+elements.batchInput.addEventListener('input', () => announce(render()));
+for (const toggle of elements.alternativeToggles) toggle.addEventListener('change', () => announce(render()));
 
 render();

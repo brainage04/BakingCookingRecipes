@@ -118,6 +118,30 @@ describe('iced coffee options', () => {
 });
 
 describe('butter chicken options', () => {
+  it('keeps default choices with partial input and respects amount limits in both calculators', () => {
+    const recipe = recipeFor('butter-chicken');
+    const state = { chickenGrams: 3000 };
+    const rows = resolveIngredients(recipe.ingredients, recipe.options, state);
+    expect(rows.map((row) => row.key)).toEqual(['kit-classic', 'chicken-breast', 'rice']);
+    expect(rows.find((row) => row.key === 'chicken-breast')?.batchGrams).toBe(2500);
+    const shopping = calculateShoppingList(
+      [{ ...recipe, title: recipe.cardTitle }],
+      { [recipe.slug]: 0.5 },
+      {},
+      { [recipe.slug]: state },
+    );
+    expect(shopping.rows.find((row) => row.product === products.chickenBreast)?.quantity).toBe(1250);
+    expect(gramsFor('shepherds-pie', 'carrot', { carrotCount: 10 })).toBe(400);
+    expect(gramsFor('shepherds-pie', 'carrot', { carrotCount: 0 })).toBeUndefined();
+  });
+
+  it('offers a no-rice serving that retains the chicken and kit only', () => {
+    const choice = recipeFor('butter-chicken').options?.find((option) => option.key === 'rice');
+    if (choice?.kind !== 'choice') throw new Error('Missing rice selector');
+    expect(choice.choices.map((option) => option.value)).toContain('none');
+    expect(keysFor('butter-chicken', { rice: 'none' })).toEqual(['kit-classic', 'chicken-breast']);
+  });
+
   it("defaults to Thomas's 23 November batch: 2 Classic kits, 1.576kg breast, rice, no oil", () => {
     expect(keysFor('butter-chicken')).toEqual(['kit-classic', 'chicken-breast', 'rice']);
     expect(gramsFor('butter-chicken', 'kit-classic')).toBe(600);
