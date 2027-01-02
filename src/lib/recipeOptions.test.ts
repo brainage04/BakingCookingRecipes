@@ -540,3 +540,143 @@ describe('recipe pages', () => {
     expect(notes).toContain('1 tbsp of any instant pudding mix in place of xanthan gum');
   });
 });
+
+describe('protein marshmallows options and notes', () => {
+  it('defaults to 400g allulose and gelatin only, and swaps to 165g Lakanto Classic for erythritol', () => {
+    expect(optionDefaults(recipeFor('protein-marshmallows').options)).toEqual({
+      sweetener: 'allulose',
+      protein: 'none',
+    });
+    expect(keysFor('protein-marshmallows')).toEqual(['gelatin', 'allulose', 'salt', 'vanilla', 'xanthan']);
+    expect(gramsFor('protein-marshmallows', 'allulose')).toBe(400);
+    expect(keysFor('protein-marshmallows', { sweetener: 'erythritol' })).toEqual([
+      'gelatin',
+      'erythritol',
+      'salt',
+      'vanilla',
+      'xanthan',
+    ]);
+    expect(gramsFor('protein-marshmallows', 'erythritol', { sweetener: 'erythritol' })).toBe(165);
+    expect(keysFor('protein-marshmallows', { protein: 'casein' })).toContain('casein');
+    expect(gramsFor('protein-marshmallows', 'casein', { protein: 'casein' })).toBe(40);
+  });
+
+  it('documents the 150 to 180g erythritol warning, unclipping the lid for 1 to 2 hours, and the vanilla casein boost', () => {
+    const recipe = recipeFor('protein-marshmallows');
+    const instructions = recipe.sourceInstructions.join('\n');
+    const notes = (recipe.notes ?? []).join('\n');
+    expect(notes).toContain('150 to 180g');
+    expect(notes).toContain('400g');
+    expect(instructions).toContain('lid unclipped or slightly ajar for the first 1 to 2 hours');
+    expect(notes).toContain('first 1 to 2 hours');
+    expect(instructions).toContain('40g vanilla casein');
+  });
+
+  it('matches panel arithmetic for allulose, erythritol and casein boost', () => {
+    const base: Amount[] = [
+      { product: products.gelatinPowder, grams: 60 },
+      { product: products.tableSalt, grams: 3 },
+      { product: products.vanillaExtract, grams: 8.4 },
+      { product: products.xanthanGum, grams: 1.5 },
+    ];
+    expectBatch('protein-marshmallows', {}, [...base, { product: products.allulose, grams: 400 }]);
+    expectBatch('protein-marshmallows', { sweetener: 'erythritol', protein: 'casein' }, [
+      ...base,
+      { product: products.lakantoClassic, grams: 165 },
+      { product: products.custardCasein, grams: 40 },
+    ]);
+  });
+});
+
+describe('brown butter banana bread', () => {
+  it('browns the butter before mashing bananas and adding eggs', () => {
+    const recipe = recipeFor('banana-bread');
+    expect(recipe.servingsPerBatch).toBe(10);
+    const brownIdx = recipe.sourceInstructions.findIndex((step) => /brown the butter first/i.test(step));
+    const mashIdx = recipe.sourceInstructions.findIndex((step) => /mash the 3 ripe bananas/i.test(step));
+    const eggIdx = recipe.sourceInstructions.findIndex((step) => /2 eggs/i.test(step));
+    expect(brownIdx).toBeGreaterThanOrEqual(0);
+    expect(brownIdx).toBeLessThan(mashIdx);
+    expect(mashIdx).toBeLessThan(eggIdx);
+  });
+
+  it('defaults to Vetta protein flour alternative, 60g vanilla whey and 50g dark choc chips', () => {
+    const recipe = recipeFor('banana-bread');
+    expect(recipe.alternativeControls.map((control) => control.key)).toEqual(['proteinFlour']);
+    expect(recipe.alternativeControls[0]?.defaultChecked).toBe(true);
+    expect(optionDefaults(recipe.options)).toEqual({ protein: 'whey', chocChips: true });
+    expect(keysFor('banana-bread')).toContain('whey');
+    expect(keysFor('banana-bread')).toContain('choc-chips');
+    expect(keysFor('banana-bread', { protein: 'casein', chocChips: false })).toContain('casein');
+    expect(keysFor('banana-bread', { protein: 'casein', chocChips: false })).not.toContain('choc-chips');
+  });
+
+  it('drops calories when chocolate chips are unticked and increases protein with Vetta flour', () => {
+    const recipe = recipeFor('banana-bread');
+    const withChips = calculateRecipe(
+      resolveIngredients(recipe.ingredients, recipe.options),
+      recipe.alternativeControls,
+      { proteinFlour: true },
+      1,
+      recipe.servingsPerBatch,
+    );
+    const withoutChips = calculateRecipe(
+      resolveIngredients(recipe.ingredients, recipe.options, { protein: 'whey', chocChips: false }),
+      recipe.alternativeControls,
+      { proteinFlour: true },
+      1,
+      recipe.servingsPerBatch,
+    );
+    const plainFlour = calculateRecipe(
+      resolveIngredients(recipe.ingredients, recipe.options),
+      recipe.alternativeControls,
+      { proteinFlour: false },
+      1,
+      recipe.servingsPerBatch,
+    );
+    expect(withChips.caloriesPerServing).toBeGreaterThan(withoutChips.caloriesPerServing);
+    expect(withChips.macrosPerBatch.protein).toBeGreaterThan(plainFlour.macrosPerBatch.protein);
+    expect(withChips.macrosPerServing.protein).toBeGreaterThan(11);
+  });
+});
+
+describe('pizza beef bowl and stuffed capsicums', () => {
+  const beefCore: Amount[] = [
+    { product: products.beefMinceExtraLean, grams: 1000 },
+    { product: products.brownOnions, grams: 150 },
+    { product: products.tomatoPaste, grams: 30 },
+    { product: products.pizzaSauce, grams: 250 },
+    { product: products.lightTastyCheese, grams: 200 },
+  ];
+
+  it('defaults to extra-lean beef mince and 6 stuffed red capsicums across 4 serves', () => {
+    const recipe = recipeFor('pizza-beef-bowl');
+    expect(recipe.servingsPerBatch).toBe(4);
+    expect(optionDefaults(recipe.options)).toEqual({ mince: 'extra-lean', base: 'capsicums' });
+    expect(keysFor('pizza-beef-bowl')).toEqual([
+      'mince-extra-lean',
+      'onion',
+      'tomato-paste',
+      'pizza-sauce',
+      'cheese',
+      'capsicums',
+    ]);
+  });
+
+  it('matches panel arithmetic across capsicums, flatbread wraps, baked potatoes and bowl-only bases', () => {
+    expectBatch('pizza-beef-bowl', {}, [...beefCore, { product: products.redCapsicum, grams: 1200 }]);
+    expectBatch('pizza-beef-bowl', { base: 'flatbread' }, [
+      ...beefCore,
+      { product: products.carbBalanceWraps, grams: 192 },
+    ]);
+    expectBatch('pizza-beef-bowl', { base: 'potatoes' }, [
+      ...beefCore,
+      { product: products.whitePotatoes, grams: 800 },
+    ]);
+    expectBatch('pizza-beef-bowl', { base: 'none' }, beefCore);
+    expectBatch('pizza-beef-bowl', { mince: 'lean', base: 'none' }, [
+      { product: products.beefMinceLean, grams: 1000 },
+      ...beefCore.slice(1),
+    ]);
+  });
+});

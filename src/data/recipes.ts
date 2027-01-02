@@ -1,8 +1,10 @@
+import * as bananaBreadData from './bananaBread';
 import * as bologneseData from './bolognese';
 import * as brownieData from './brownies';
 import * as butterChickenData from './butterChicken';
 import * as cookieData from './cookies';
 import * as icedCoffeeData from './icedCoffee';
+import * as pizzaBeefBowlData from './pizzaBeefBowl';
 import * as proteinIceCreamData from './proteinIceCream';
 import * as proteinMarshmallowsData from './proteinMarshmallows';
 import * as shepherdsPieData from './shepherdsPie';
@@ -53,6 +55,13 @@ export interface RecipePageData {
   notes?: readonly string[];
 }
 
+const proteinFlourAlternativeControl = {
+  key: 'proteinFlour',
+  productKey: 'proteinFlour',
+  label: 'Replace plain flour with Vetta Smart Protein Plain Flour 1kg.',
+  defaultChecked: true,
+} as const satisfies AlternativeControl;
+
 const standardAlternativeControls = [
   {
     key: 'stevia',
@@ -66,12 +75,7 @@ const standardAlternativeControls = [
     label: 'Replace brown sugar with Lakanto Monkfruit Sweetener Brown 450g.',
     defaultChecked: true,
   },
-  {
-    key: 'proteinFlour',
-    productKey: 'proteinFlour',
-    label: 'Replace plain flour with Vetta Smart Protein Plain Flour 1kg.',
-    defaultChecked: true,
-  },
+  proteinFlourAlternativeControl,
 ] as const satisfies readonly AlternativeControl[];
 
 export const recipes: readonly RecipePageData[] = [
@@ -139,11 +143,34 @@ export const recipes: readonly RecipePageData[] = [
     servingPlural: 'marshmallows',
     massLabel: 'Ingredient weight',
     massDescription:
-      'Weight is the gelatin, allulose, salt, vanilla, xanthan and any protein powder. The 500mL water counts as zero and is not in the mass.',
+      'Weight is the gelatin, bulk sweetener, salt, vanilla, xanthan and any protein powder. The 500mL water counts as zero and is not in the mass.',
     unavailableNutritionNote:
       'Water counts as zero. Vanilla calories use a USDA estimate and vanilla macros are unavailable.',
     alternativeControls: [],
     options: proteinMarshmallowsData.options,
+  },
+  {
+    slug: 'banana-bread',
+    group: 'baking',
+    navTitle: 'Banana bread',
+    cardTitle: 'Brown Butter Banana Bread',
+    pageTitle: 'Brown Butter Banana Bread',
+    description:
+      'High-protein brown butter banana bread with sequential brown-butter-first steps, Vetta protein flour, vanilla protein powder, Greek yoghurt, zero-sugar maple syrup, live nutrition and Woolworths costs.',
+    meta: bananaBreadData.recipeMeta,
+    sources: bananaBreadData.sources,
+    sourceIngredients: bananaBreadData.sourceIngredients,
+    sourceInstructions: bananaBreadData.sourceInstructions,
+    notes: bananaBreadData.sourceNotes,
+    ingredients: bananaBreadData.ingredients,
+    servingsPerBatch: bananaBreadData.slicesPerBatch,
+    servingSingular: 'slice',
+    servingPlural: 'slices',
+    massLabel: 'Estimated batter',
+    massDescription: `Batter estimate only. One loaf is sliced into ${bananaBreadData.slicesPerBatch} slices per batch.`,
+    unavailableNutritionNote: 'Vanilla calories use a USDA estimate. Vanilla macros are unavailable.',
+    alternativeControls: [proteinFlourAlternativeControl],
+    options: bananaBreadData.options,
   },
   {
     slug: 'protein-ice-cream',
@@ -257,5 +284,28 @@ export const recipes: readonly RecipePageData[] = [
     unavailableNutritionNote: 'Mince and vegetables are counted raw. Water counts as zero.',
     alternativeControls: [],
     options: shepherdsPieData.options,
+  },
+  {
+    slug: 'pizza-beef-bowl',
+    group: 'meals',
+    navTitle: 'Pizza beef bowl',
+    cardTitle: 'Pizza Beef Bowl & Stuffed Capsicums',
+    pageTitle: 'Pizza Beef Bowl & Stuffed Capsicums',
+    description:
+      "High-protein air-fryer pizza beef mince with Leggo's pizza sauce and Light Tasty cheese, served in stuffed red capsicums, low-cal Carb Balance flatbread wraps or baked potato bowls.",
+    meta: pizzaBeefBowlData.recipeMeta,
+    sources: pizzaBeefBowlData.sources,
+    sourceIngredients: pizzaBeefBowlData.sourceIngredients,
+    sourceInstructions: pizzaBeefBowlData.sourceInstructions,
+    notes: pizzaBeefBowlData.sourceNotes,
+    ingredients: pizzaBeefBowlData.ingredients,
+    servingsPerBatch: pizzaBeefBowlData.servesPerBatch,
+    servingSingular: 'serve',
+    servingPlural: 'serves',
+    massLabel: 'Raw weight',
+    massDescription: `One batch is split into ${pizzaBeefBowlData.servesPerBatch} meal-prep serves (3 stuffed capsicum halves per serve). Weight counts raw mince, sauce, cheese and the chosen base.`,
+    unavailableNutritionNote: 'Mince and vegetables are counted raw. Dry pantry spices are not counted.',
+    alternativeControls: [],
+    options: pizzaBeefBowlData.options,
   },
 ];

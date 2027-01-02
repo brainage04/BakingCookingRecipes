@@ -679,3 +679,185 @@ export const vanillaExtract: ProductChoice = {
   nutritionNote:
     '10mL is counted as 8.4g using USDA FoodData Central vanilla extract (FDC 173471: 4.2g per teaspoon, 288 kcal per 100g). Macros remain unavailable.',
 };
+
+/**
+ * Products added on 2027-01-02 from the live Woolworths QLD browse catalogue (browse.woolworths.com.au) while
+ * www.woolworths.com.au online ordering remained offline. Panels come from manufacturer pages, Australian retail
+ * panels, or the Australian Food Composition Database (FSANZ) as noted on each item. Check the shelf price when
+ * shopping.
+ */
+export const jan2PriceDate = '2027-01-02';
+
+const qldBrowseSource =
+  'Woolworths QLD browse catalogue for the price, read 2 January 2027 (www.woolworths.com.au online ordering was offline). Check the shelf price when shopping.';
+
+export const lakantoClassic = product({
+  id: '143186',
+  slug: 'lakanto-monkfruit-classic-sweetener-replaces-white-sugar',
+  name: 'Lakanto Monkfruit Classic Sweetener 500g',
+  packageQuantity: 500,
+  packageUnit: 'g',
+  priceAud: 16,
+  unitPriceLabel: '$3.20 / 100g',
+  kj: 115,
+  protein: 0,
+  carbohydrates: 0,
+  fat: 0,
+  per: per100g,
+  source: qldBrowseSource,
+  note: 'Monkfruit and erythritol blend; Australian panels list erythritol separately (~99g per 100g) outside available carbohydrate. In marshmallows, use 150 to 180g rather than 400g so it does not recrystallise.',
+});
+
+export const sugarFreeMapleSyrup = product({
+  id: '9300641001147',
+  name: 'Queen Sugar Free Maple Flavoured Syrup 355mL',
+  packageQuantity: 355,
+  packageUnit: 'ml',
+  priceAud: 4.2,
+  unitPriceLabel: '$1.18 / 100mL',
+  url: 'https://www.woolworths.com.au/shop/search/products?searchTerm=queen%20sugar%20free%20maple%20syrup',
+  kj: 245,
+  protein: 0,
+  carbohydrates: 0,
+  fat: 0,
+  per: `${per100ml} (carbohydrate printed "<1g"; sorbitol listed separately at 16.2g per 100mL)`,
+  source:
+    'Panel from Queen Fine Foods (https://queen.com.au); Woolworths price ($4.20) from grocerywise.com.au on 2 January 2027 while www.woolworths.com.au remained offline. Check the shelf price when shopping.',
+  note: 'Barcode 9300641001147. Sorbitol is a sugar alcohol; large amounts can cause GI discomfort.',
+});
+
+export const bakingPowder = product({
+  id: '7932',
+  slug: 'mckenzies-baking-powder',
+  name: "McKenzie's Baking Powder 125g",
+  packageQuantity: 125,
+  packageUnit: 'g',
+  priceAud: 2.85,
+  unitPriceLabel: '$2.28 / 100g',
+  kj: 928,
+  protein: 2.9,
+  carbohydrates: 50.4,
+  fat: 0,
+  per: `${per100g} (fat printed "<1g")`,
+  source: qldBrowseSource,
+  note: '1/2 teaspoon is taken as 2g.',
+});
+
+export const groundCinnamon = product({
+  id: '251130',
+  slug: 'woolworths-cinnamon-ground',
+  name: 'Woolworths Cinnamon Ground 32g',
+  packageQuantity: 32,
+  packageUnit: 'g',
+  priceAud: 2,
+  unitPriceLabel: '$0.63 / 10g',
+  kj: 1004,
+  protein: 4,
+  carbohydrates: 28,
+  fat: 1.2,
+  per: `${per100g} of dried ground cinnamon, from the Australian Food Composition Database (via totality360.com.au), because the Woolworths page has no panel`,
+  source: qldBrowseSource,
+  note: '1 teaspoon is taken as 2.6g.',
+});
+
+export const redCapsicum = product({
+  id: '135306',
+  slug: 'red-capsicum',
+  name: 'Red Capsicum (sold by weight)',
+  packageQuantity: 1000,
+  packageUnit: 'g',
+  priceAud: 10.9,
+  unitPriceLabel: '$10.90 / 1kg',
+  kj: 115,
+  protein: 1.1,
+  carbohydrates: 4.4,
+  fat: 0.4,
+  per: `${per100g} of fresh raw red capsicum, from the Australian Food Composition Database (FSANZ)`,
+  source: qldBrowseSource,
+  note: 'Sold by weight, so the pack is priced per kilogram. One large red capsicum is taken as about 200g (6 large capsicums = 1200g, 12 halves).',
+});
+
+export const pizzaSauce = product({
+  id: '98571',
+  slug: 'leggos-pizza-sauce-double-concentrate-garlic-onion-herbs-tub',
+  name: "Leggo's Pizza Sauce Garlic Onion & Herbs 280g (2 x 140g)",
+  packageQuantity: 280,
+  packageUnit: 'g',
+  priceAud: 3.5,
+  unitPriceLabel: '$1.25 / 100g',
+  kj: 288,
+  protein: 2.8,
+  carbohydrates: 11.8,
+  fat: 0.4,
+  per: `${per100g}, from Leggo's Australian product page (https://leggos.com.au)`,
+  source: qldBrowseSource,
+  note: 'Pack contains two 140g tubs (280g total). One cup (about 250g) uses almost the whole twin pack.',
+});
+
+export const tomatoPaste = product({
+  id: '90260',
+  slug: 'woolworths-essentials-tomato-paste',
+  name: 'Woolworths Essentials Tomato Paste 170g',
+  packageQuantity: 170,
+  packageUnit: 'g',
+  priceAud: 0.95,
+  unitPriceLabel: '$0.56 / 100g',
+  kj: 360,
+  protein: 4,
+  carbohydrates: 15,
+  fat: 0,
+  per: `${per100g} (fat printed "<0.5g")`,
+  source: qldBrowseSource,
+  note: 'Two tablespoons are taken as about 30g.',
+});
+
+export const lightTastyCheese = product({
+  id: '728984',
+  slug: 'woolworths-light-tasty-cheese-shredded',
+  name: 'Woolworths Light Tasty Cheese Shredded 250g',
+  packageQuantity: 250,
+  packageUnit: 'g',
+  priceAud: 5,
+  unitPriceLabel: '$20.00 / 1kg',
+  kj: 1410,
+  protein: 29.7,
+  carbohydrates: 0.5,
+  fat: 24.2,
+  per: per100g,
+  source: qldBrowseSource,
+  note: '25% reduced-fat shredded tasty cheese. Replaces the 198g of US fat-free shredded cheese used in the original reel.',
+});
+
+export const carbBalanceWraps = product({
+  id: '919345',
+  slug: 'mission-carb-balance-original-wraps',
+  name: 'Mission Carb Balance Original Wraps 6 Pack 288g',
+  packageQuantity: 288,
+  packageUnit: 'g',
+  priceAud: 5.5,
+  unitPriceLabel: '$1.91 / 100g (special, was $6.70)',
+  kj: 830,
+  protein: 13.4,
+  carbohydrates: 9,
+  fat: 4.8,
+  per: per100g,
+  source: qldBrowseSource,
+  note: 'Six wraps weigh 288g (48g per wrap, 4.3g carbohydrate per wrap). Four wraps (192g) make four flatbread serves.',
+});
+
+export const whitePotatoes = product({
+  id: '385085',
+  slug: 'woolworths-white-washed-baby-potatoes-bag',
+  name: 'Woolworths White Washed Baby Potatoes Bag 1kg',
+  packageQuantity: 1000,
+  packageUnit: 'g',
+  priceAud: 4.8,
+  unitPriceLabel: '$4.80 / 1kg',
+  kj: 242,
+  protein: 2,
+  carbohydrates: 11.5,
+  fat: 0,
+  per: `${per100g} of peeled raw pale-skin potato, from the Australian Food Composition Database (FSANZ F007325)`,
+  source: qldBrowseSource,
+  note: '800g supplies 200g raw potato per serve across four loaded potato bowls.',
+});

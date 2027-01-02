@@ -1,4 +1,5 @@
 ---
+import LastWords from '@brainage04/astro-shell/components/LastWords.astro';
 import { FIRST_INDEX } from '../lib/constants';
 
 export interface Props {
@@ -21,5 +22,5 @@ const lastDate = dates.at(LAST_INDEX);
       {date === lastDate && '. '}
     </>
   ))}
-  In-store prices can differ until you select your store in Woolworths.
+  <LastWords text="In-store prices can differ until you select your store in Woolworths." />
 </p>
