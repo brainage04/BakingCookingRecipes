@@ -1,4 +1,5 @@
 ---
+import LastWords from '@brainage04/astro-shell/components/LastWords.astro';
 import SiteLayout from '@brainage04/astro-shell/components/SiteLayout.astro';
 import StatCard from '@brainage04/astro-shell/components/StatCard.astro';
 import TerminalPanel from '@brainage04/astro-shell/components/TerminalPanel.astro';
@@ -43,12 +44,16 @@ const sources = recipe.sources ?? [{ name: recipe.meta.sourceName, url: recipe.m
     <h1 class="sr-only">{recipe.meta.title}</h1>
     <p class="recipe-source">
       Source:{' '}
-      {sources.map((source, index) => (
-        <>
-          {index > FIRST_INDEX && ' · '}
-          {source.url ? <a href={source.url}>{source.name}</a> : source.name}
-        </>
-      ))}
+      {sources.map((source, index) => {
+        const isLast = index === sources.length - SECOND_INDEX;
+        const label = isLast ? <LastWords text={source.name} /> : source.name;
+        return (
+          <>
+            {index > FIRST_INDEX && ' · '}
+            {source.url ? <a href={source.url}>{label}</a> : label}
+          </>
+        );
+      })}
     </p>
     <TerminalPanel title="Calculator" class="stack" id="calculator">
       <p id="calculator-summary" class="sr-only" role="status"></p>

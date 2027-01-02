@@ -517,6 +517,27 @@ ol li + li {
   .recipe-grid {
     grid-template-columns: 1fr;
   }
+
+  /* Keep the combined shopping list scannable on phones and within Chromium's full-page capture limit at 400% zoom. */
+  #shopping-list .table-wrap--stack tbody {
+    gap: 0.6rem;
+  }
+
+  #shopping-list .table-wrap--stack tr {
+    padding: 0.55rem 0.7rem;
+  }
+
+  #shopping-list .table-wrap--stack td {
+    padding: 0.35rem 0;
+    gap: 0.15rem;
+  }
+
+  #shopping-list .table-wrap--stack td:nth-child(3),
+  #shopping-list .table-wrap--stack td:nth-child(5) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    align-items: baseline;
+  }
 }
 
 /* At 320px (a 1280px window at 400% zoom) the longest card title needs this extra room to stay on one line. */
